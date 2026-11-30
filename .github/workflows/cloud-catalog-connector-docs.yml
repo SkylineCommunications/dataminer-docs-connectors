@@ -4,9 +4,48 @@ on:
   push:
     branches: 
       - main
+  workflow_dispatch:
+    inputs:
+      target_environment:
+        description: Target Catalog environment
+        required: true
+        type: choice
+        options:
+          - dev
+          - qa
+      base_sha:
+        description: Main commit SHA before the docs changes to publish
+        required: true
+        type: string
 
 jobs:
+  publish_nonprod:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.target_environment == 'dev' || inputs.target_environment == 'qa')
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target_environment }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Publish connector docs and images
+        env:
+          BASE_SHA: ${{ inputs.base_sha }}
+          TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
+          STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+        run: python3 .github/scripts/publish-connector-docs.py
+
   upload_to_azure_after_master_commit: 
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Fetch files from last merge
