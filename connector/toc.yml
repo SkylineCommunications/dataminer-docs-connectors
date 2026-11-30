@@ -3498,6 +3498,13 @@
     topicUid: Connector_help_Ericsson_VPC
   - name: Ericsson VSPP
     topicUid: Connector_help_Ericsson_VSPP
+- name: EsHailSat
+  items:
+  - name: EsHailSat RabbitMQ Bandplan
+    topicUid: Connector_help_EsHailSat_RabbitMQ_Bandplan
+    items:
+    - name: EsHailSat RabbitMQ Bandplan Technical
+      topicUid: Connector_help_EsHailSat_RabbitMQ_Bandplan_Technical
 - name: ETC Connect
   items:
   - name: ETC Connect Conductor
