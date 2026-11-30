@@ -1,12 +1,11 @@
 ---
 uid: Connector_help_Evertz_5700MSC_Technical
+description: "Configure the Evertz 5700MSC-IP connector in DataMiner using an SNMP connection, and monitor clock status, sync generators, timing, references, and alarms."
 ---
 
 # Evertz 5700MSC
 
-The 5700MSC-IP is an IP Network Grand Master Clock and a Video Master Sync Generator both referenced to GPS and/or GLONASS. The system features 2x GbE, 2x10 GbE ports, 6x fully timeable sync outputs, 4x SDI outputs and a loop-thru reference input.
-
-This connector displays the status and controls of the generators and system information.
+The Evertz 5700MSC-IP is a master clock and sync generator that takes its time from GPS and GLONASS satellites. It supplies precise timing to the devices in a broadcast facility, over IP networks as well as through traditional video and audio signals. This DataMiner connector shows the state of the clock and its outputs and lets you adjust its settings remotely.
 
 ## Configuration
 
@@ -25,13 +24,13 @@ SNMP CONNECTION:
 
 The web interface is only accessible when the client machine has network access to the product.
 
-## How to use
+## How to Use
 
 The element consists of the data pages detailed below.
 
 ### General
 
-Contains the general device configuration, including the **GPS State, Glonass, Leap Time**, and **GPO 1 and 2.**
+Contains the general device configuration, including the **GPS State**, **Glonass**, **Leap Time**, and **GPO 1 and 2**.
 
 ### Status
 
@@ -39,7 +38,7 @@ Displays device status parameters, including the **PTP State** table.
 
 ### Reference Control
 
-Contains the configuration parameters for the reference controls, including the **Frequency**, **Time** and **VITC Line Time References.**
+Contains the configuration parameters for the reference controls, including the **Frequency**, **Time**, and **VITC Line Time References**.
 
 At the bottom of the page, you can find the **IP Servers** table.
 
@@ -49,7 +48,7 @@ Contains the **Sync Information** table, which can be used to configure the sync
 
 ### Global
 
-Contains global configuration parameters, primarily the **GPS, Video, 10 MHz, Free Run,** and **Payload Type** configuration.
+Contains global configuration parameters, primarily the **GPS**, **Video**, **10 MHz**, **Free Run**, and **Payload Type** configuration.
 
 ### PTP Controls
 
@@ -71,13 +70,13 @@ Displays the **LTC Controls** table.
 
 ### Analog Audio
 
-Allows you to configure the **Level Left, Level Right, Frequency Left,** and **Frequency Right.**
+Allows you to configure the **Level Left**, **Level Right**, **Frequency Left**, and **Frequency Right**.
 
 At the bottom of the page, you can find the **Analog Audio Events** table.
 
 ### AES DARS
 
-Contains the DARS/AES configuration parameters, including the **Fine** and **Coarse Phase**, as well as the **Channel 1-3 Frequency and Levels.**
+Contains the DARS/AES configuration parameters, including the **Fine** and **Coarse Phase**, as well as the **Channel 1-3 Frequency and Levels**.
 
 ### Control and MGM Faults
 

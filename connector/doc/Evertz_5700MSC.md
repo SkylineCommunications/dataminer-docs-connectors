@@ -1,5 +1,6 @@
 ---
-uid: Connector_marketing_Evertz_5700MSC
+uid: Connector_help_Evertz_5700MSC
+description: "Monitor and control the Evertz 5700MSC-IP master clock in DataMiner, including satellite references, sync outputs, PTP timing, faults, and test signals."
 ---
 
 # Evertz 5700MSC
