@@ -1,5 +1,6 @@
 ---
 uid: Connector_help_Eltek_Smartpack_S
+description: "Monitor and control Eltek Smartpack S DC power systems in DataMiner using SNMP, with web interface access and optional HTTP or FTP log file retrieval."
 ---
 
 # Eltek Smartpack S
@@ -12,25 +13,18 @@ The Eltek Smartpack S is a controller that allows you to monitor and control DC 
 
 ### Connections
 
-#### SNMP main connection
+#### SNMP Connection - Main
 
 This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
 
-SNMP CONNECTION:
-
 - **IP address/host**: The polling IP of the device.
-
-SNMP Settings:
-
 - **Port number**: The port of the connected device, by default *161*.
 - **Get community string**: The community string used when reading values from the device, by default *public*.
 - **Set community string**: The community string used when setting values on the device, by default *private*.
 
-#### HTTP secondary connection
+#### HTTP Connection - Secondary
 
 This connector also uses a secondary HTTP connection and requires the following input during element creation:
-
-HTTP CONNECTION:
 
 - **IP address/host**: The polling IP or URL of the destination.
 - **IP port**: The IP port of the destination (default: *80*).
@@ -38,13 +32,13 @@ HTTP CONNECTION:
 
 ### Log Retrieval
 
-The **Connection Use for Retrieve Log File** parameter defaults to **Only SNMP**, which does not retrieve a log file. Select **HTTP** or **FTP** to enable file retrieval.
+The **Connection Use for Retrieve Log File** parameter defaults to *Only SNMP*, which does not retrieve a log file. Select *HTTP* or *FTP* to enable file retrieval.
 
-For HTTP retrieval, enter the device's web-interface username and password. The connector encrypts the password for the login request. Set **Name of the Log File** to the file name without its extension.
+For HTTP retrieval, enter the username and password to access the web interface of the device. The connector encrypts the password for the login request. Set **Name of the Log File** to the file name without its extension.
 
-The **Force Fetch Log** action is triggered when **Status of Element** is nonzero, including **Running**, **Fetching File...**, or **Timeout...**. It is ignored when the status is 0.
+The **Force Fetch Log** action is triggered when **Status of Element** is nonzero, including **Running**, **Fetching File**, or **Timeout**. It is ignored when the status is 0.
 
-### Configuration of normal or lite mode
+### Configuration of Normal or Lite Mode
 
 This connector can be run in **NORMAL** mode (default) or in **LITE** mode. In **LITE** mode, only a very limited number of parameters is polled, so that less data traffic is generated.
 
@@ -62,11 +56,11 @@ The connector consists of different pages that cover the various subsections tha
 
 This page displays general information about the device, such as the general **Status**, the physical **Location**, **Information** about the **System Model**, and the **Units** that are used.
 
-The **Access Configuration** controls include the log-retrieval settings and **Status of Element**. Use **Device HTTP IP** to set the address used to access the device's web interface.
+The **Access Configuration** controls include the log retrieval settings and **Status of Element**. Use **Device HTTP IP** to set the address used to access the device's web interface.
 
 ### Lite Mode
 
-This page displays **Status** parameters and information related to **Current System, Tenant Power, Flexi Monitor Input Table**, and **Generator Runtime.** The **Generator Runtime Day** and **Generator Runtime Week** can be reset instantly using the **Reset Generator Runtime** button.
+This page displays **Status** parameters and information related to **Current System**, **Tenant Power**, **Flexi Monitor Input Table**, and **Generator Runtime**. The **Generator Runtime Day** and **Generator Runtime Week** can be reset instantly using the **Reset Generator Runtime** button.
 
 ### Mains
 
@@ -94,9 +88,9 @@ The page contains two page buttons. The **Configuration** page button provides a
 
 ### DCDC
 
-This page displays information about the **Dcdc**, such as the **Dcdc Number of Groups**.
+This page displays information about the **DCDC**, such as the **DCDC Number of Groups**.
 
-The **Tables** page button provides access to Dcdc-related tables.
+The **Tables** page button provides access to DCDC-related tables.
 
 ### Wind Chargers
 
@@ -108,13 +102,13 @@ The page contains two page buttons. The **Configuration** page button provides a
 
 This page displays information about the **Load**, such as the **Load Status** and the **Energy Log**.
 
-The page contains a number of page buttons. The **Configuration** page button provides access to all configurable parameters. The page buttons **Energy Log Tables, Group Table, LVLD Table, Fuse Table**, and **Voltage Table** provide access to a number of tables.
+The page contains a number of page buttons. The **Configuration** page button provides access to all configurable parameters. The page buttons **Energy Log Tables**, **Group Table**, **LVLD Table**, **Fuse Table**, and **Voltage Table** provide access to a number of tables.
 
 ### Battery
 
 This page displays information about the **Battery**, such as the **Battery Status,** the **Energy Log**, and the **Cycle Log**.
 
-The page contains a number of page buttons. The **Configuration** page button provides access to all configurable parameters. The page buttons **Bank Tables, Monitor Tables, Energy Log Tables**, and **Cycle Log Tables** provide access to a number of tables.
+The page contains a number of page buttons. The **Configuration** page button provides access to all configurable parameters. The page buttons **Bank Tables**, **Monitor Tables**, **Energy Log Tables**, and **Cycle Log Tables** provide access to a number of tables.
 
 ### Battery Group 2
 
@@ -134,11 +128,11 @@ This page displays the **Output Control Unit Tables**, with parameters such as *
 
 This page displays information about the **Control System**, such as the **Control System Status** and the **Energy Log**.
 
-The page contains two page buttons. The **Configuration** page button provides access to all configurable parameters. The **Tables** page button displays information about the units, such as the **Serial Number**, **HW Version**, **Temperature**, and **Earth Fault.**
+The page contains two page buttons. The **Configuration** page button provides access to all configurable parameters. The **Tables** page button displays information about the units, such as the **Serial Number**, **HW Version**, **Temperature**, and **Earth Fault**.
 
 ### Alarm Groups
 
-This page displays each alarm group's **Status** and **Description**. Alarm Group status alarms include the **IG Code**, **IG Description**, **Node IP Address**, **Node Name**, and **Alarm Description** properties. **Alarm Description** is taken from the alarm group's Description column.
+This page displays each alarm group's **Status** and **Description**. Alarm group status alarms include the **IG Code**, **IG Description**, **Node IP Address**, **Node Name**, and **Alarm Description** properties. **Alarm Description** is taken from the alarm group's Description column.
 
 ### Inverters
 
