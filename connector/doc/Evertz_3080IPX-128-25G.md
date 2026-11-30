@@ -1,5 +1,6 @@
 ---
-uid: Connector_marketing_Evertz_3080IPX-128-25G
+uid: Connector_help_Evertz_3080IPX-128-25G
+description: "Monitor and control the Evertz 3080IPX-128-25G IP routing switch in DataMiner, including ports, multicast routes, timing, hardware health, and link alarms."
 ---
 
 # Evertz 3080IPX-128-25G
@@ -39,6 +40,8 @@ The Evertz 3080IPX-128-25G is a high-capacity IP routing switch that moves live 
 **Solution**: The connector reports hardware status, temperatures, and link problems in DataMiner, where they can trigger alarms and notifications for the right people.
 
 **Benefit**: Your team can act before a small issue becomes an outage, which reduces downtime and protects your on-air quality.
+
+## Technical Info
 
 > [!NOTE]
 > For detailed technical information, refer to our [technical documentation](xref:Connector_help_Evertz_3080IPX-128-25G_Technical).

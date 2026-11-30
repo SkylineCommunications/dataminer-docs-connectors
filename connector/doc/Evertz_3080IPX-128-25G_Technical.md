@@ -1,66 +1,24 @@
 ---
 uid: Connector_help_Evertz_3080IPX-128-25G_Technical
+description: "Configure the Evertz 3080IPX-128-25G connector in DataMiner using SNMP and HTTP, and monitor ports, multicast sources, and IGMP routing."
 ---
 
 # Evertz 3080IPX-128-25G
 
-The 3080IPX is an integrated multicast label switching fabric that allows 10GE and 1GE signaling and can be used for video LAN/WAN transport applications.
-
 ## About
 
-### Version Info
-
-| Range              | Key Features           | Based on | System Impact |
-|--------------------|------------------------|----------|---------------|
-| 1.0.0.x            | Initial version.       | -        | -             |
-| 1.0.1.x            |                        | 1.0.0.2  | -             |
-| 1.0.2.x [SLC Main] | HTTP connection added. | 1.0.1.1  | -             |
-
-### Product Info
-
-| Range     | Supported Firmware     |
-|-----------|------------------------|
-| 1.0.0.x   | 2.3                    |
-| 1.0.1.x   | 2.3                    |
-| 1.0.2.x   | 2.3                    |
-
-### System Info
-
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
-| 1.0.1.x   | No                  | Yes                     | -                     | -                       |
-| 1.0.2.x   | No                  | Yes                     | -                     | -                       |
+The Evertz 3080IPX-128-25G is a high-capacity IP routing switch that moves live video, audio, and data streams across 10G and 25G connections in broadcast facilities. This DataMiner connector brings the health, traffic, and routing status of the switch into DataMiner, so your team can see at a glance what is flowing through the network and whether the device is in good shape.
 
 ## Configuration
 
 ### Connections
 
-#### SNMP Main Connection
+#### SNMP Connection - Main/Secondary
 
-This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
-
-SNMP CONNECTION:
+This connector uses two SNMP connections and requires the following input for both connections during element creation:
 
 - **IP address/host**: The polling IP or URL of the destination.
 - **IP port**: The IP port of the destination.
-
-SNMP Settings:
-
-- **Get community string**: The community string used when reading values from the device (default: *public*).
-- **Set community string**: The community string used when setting values on the device (default: *private*).
-
-#### SNMP Secondary Connection
-
-This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
-
-SNMP CONNECTION:
-
-- **IP address/host**: The polling IP or URL of the destination.
-- **IP port**: The IP port of the destination.
-
-SNMP Settings:
-
 - **Get community string**: The community string used when reading values from the device (default: *public*).
 - **Set community string**: The community string used when setting values on the device (default: *private*).
 
@@ -85,3 +43,7 @@ The **Ports** page contains information about the ports, such as the Maximum Por
 The **Multicast Sources** page contains information such as Multicast Count, Maximum, and Egress Count. It also displays the Multicast Table.
 
 The **IGMP Ports** page contains a table with basic information about the IGMP Ports, including IGMP Routing, Fast Leave, Sources with VLAN, etc.
+
+## Notes
+
+This connector supports firmware version 2.3.
