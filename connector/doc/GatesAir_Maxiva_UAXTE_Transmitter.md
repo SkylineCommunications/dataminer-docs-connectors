@@ -8,23 +8,11 @@ This connector monitors information from the GatesAir Maxiva UAXTE Transmitter. 
 
 ## About
 
-### Version Info
+### Compatible Models
 
-| Range                | Key Features     | Based on     | System Impact     |
-|----------------------|------------------|--------------|-------------------|
-| 1.0.0.x [SLC Main]   | Initial version. | -            | -                 |
+Devices with model numbers containing **VAXTE-6**, **UAXTE-2**, **UAXTE-1P-C**, or **UAXTE-3P-C**, and identified as **Maxiva XTE** in the upper-right corner of the device web interface, can work with the **GatesAir Maxiva UAXTE Transmitter** protocol.
 
-### Product Info
-
-| Range     | Supported Firmware     |
-|-----------|------------------------|
-| 1.0.0.x   | 04.13.0016             |
-
-### System Info
-
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
+Available parameters and controls depend on the installed options, modulation standard, and firmware. Not every feature is available on every model.
 
 ## Configuration
 
