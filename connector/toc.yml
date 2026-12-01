@@ -11389,6 +11389,13 @@
     topicUid: Connector_help_Vizrt_Viz_Engine
   - name: Vizrt Viz Graphic Hub
     topicUid: Connector_help_Vizrt_Viz_Graphic_Hub
+- name: VIVO Telefonica Brazil
+  items:
+  - name: VIVO Telefonica Brazil OpenSearch Calicux Aggregator
+    topicUid: Connector_help_VIVO_Telefonica_Brazil_OpenSearch_Calicux_Aggregator
+    items:
+    - name: VIVO Telefonica Brazil OpenSearch Calicux Aggregator Technical
+      topicUid: Connector_help_VIVO_Telefonica_Brazil_OpenSearch_Calicux_Aggregator_Technical
 - name: VMWare
   items:
   - name: VMWare AVI Vantage Controller
