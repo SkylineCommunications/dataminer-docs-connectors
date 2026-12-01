@@ -1,53 +1,53 @@
 ---
 uid: Connector_help_GatesAir_MSCx_DD_Dual_Drive_Controller
+description: Monitor and control the GatesAir MSCx DD Dual Drive Controller in DataMiner, including dual-drive switching, RF telemetry, ATSC modulation, and SNMP traps.
 ---
 
-# GatesAir MSCx DD Dual Driver Controller
-
-This connector monitors information from the GatesAir MSCx Dual Drive Controller. This controller is a multisystem control platform that extends the redundancy capabilities of GatesAir transmitters.
+# GatesAir MSCx DD Dual Drive Controller
 
 ## About
 
-### Version Info
+The **GatesAir MSCx DD Dual Drive Controller** (displayed as **Maxiva MSCx DualDrive** in the upper-right corner of the device web interface) is a multisystem control platform that manages dual-drive exciter and intermediate power amplifier (IPA) redundancy for GatesAir broadcast transmitters. It supports dual-drive transmitter configurations for verified models such as **VAXTE-6** and **VAXTE-8R37**.
 
-| Range                | Key Features     | Based on     | System Impact     |
-|----------------------|------------------|--------------|-------------------|
-| 1.0.0.x [SLC Main]   | Initial version  | -            | -                 |
+This connector enables real-time monitoring and control of exciter/IPA switchover logic, transmitter RF and cooling telemetry, ATSC modulator and SFN timing parameters, event logs, and SNMP traps in DataMiner.
 
-### Product Info
+## Key Features
 
-| Range     | Supported Firmware     |
-|-----------|------------------------|
-| 1.0.0.x   | 01.00.0024             |
+- **Dual-drive switching and transmitter control**: Monitor and configure exciter and IPA switch positions and automatic/manual switch modes, alongside transmitter power control, frequency, and remote enable state.
+- **RF, power amplifier, and cooling telemetry**: Track forward and reflected power, VSWR, reflection factor, PA voltage and current, transmitter and coolant temperatures, coolant flow rate, and subsystem fault/warning summaries.
+- **ATSC modulator and SFN monitoring**: Configure and supervise ATSC inputs, transport stream packet/error counters, network signaling, and Single Frequency Network (SFN) delay and synchronization metrics.
+- **Event log and SNMP trap management**: Track device event log counts and receive real-time SNMP traps with configurable retention limits, timeout monitoring, and granular per-event trap enablement.
 
-### System Info
+## Use Cases
 
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
+### Maintaining Dual-Drive Exciter and IPA Redundancy
 
-## Configuration
+**Challenge**: Faults in a transmitter's drive chain or power amplifier stage can degrade or interrupt broadcast output if operators cannot immediately see active drive routing or switch to a backup drive path.
 
-### Connections
+**Solution**: This connector continuously polls drive chain, PA, power supply, cooling, and RF output health alongside exciter and IPA switch states and real-time SNMP fault traps.
 
-#### SNMP Main Connection
+**Benefit**: Operators gain immediate visibility into automatic or manual drive-chain switchovers and can quickly isolate faults before on-air transmission is impacted.
 
-This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
+### Centralized Transmitter and ATSC Modulator Supervision
 
-SNMP CONNECTION:
+**Challenge**: Managing transmitter power levels, ATSC input selection, SFN delay parameters, and individual alarm trap configurations across remote transmitter sites requires logging into separate device web interfaces.
 
-- **IP address/host**: The polling IP or URL of the destination.
-- **IP port**: The IP port of the destination.
+**Solution**: The connector consolidates transmitter controls, ATSC modulator and input monitoring, event log counters, and trap enablement controls into a single DataMiner element, with embedded access to the controller's web interface.
 
-SNMP Settings:
+**Benefit**: Broadcast engineering teams can standardize dual-drive configurations and troubleshoot RF, cooling, or modulation issues remotely from DataMiner.
 
-- **Get community string**: The community string used when reading values from the device (default: *public*).
-- **Set community string**: The community string used when setting values on the device (default: *private*).
+## Technical Reference
 
-### Web Interface
+### Device Identification
 
-The web interface is only accessible when the client machine has network access to the product.
+- **Displayed model name** (upper-right corner of the device web interface): **Maxiva MSCx DualDrive**
+- **Verified observed model numbers**: **VAXTE-6**, **VAXTE-8R37**
 
-## How to use
+> [!NOTE]
+> On some dual-drive installations, the device's **Model Number** parameter may be blank or reflect an associated transmitter model; only **VAXTE-6** and **VAXTE-8R37** are verified observed model numbers for this controller.
 
-The element contains generic parameters and configuration on the **General** page, while the **Status** page displays KPIs for the overall **System**, **Power**, **Output**, and **Drive Chain**.
+### Prerequisites
+
+- **SNMP access** to the controller (default port *161*, default get community string *public*, default set community string *private*).
+- **SNMP trap forwarding** configured on the device pointing to the DataMiner Agent IP address to receive real-time event traps.
+- **Network access** from the client machine to the controller IP address to use the embedded **Web Interface** page (`http://[Polling Ip]/`).
