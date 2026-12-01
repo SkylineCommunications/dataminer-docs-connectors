@@ -1,39 +1,141 @@
 ---
 uid: Connector_help_Rohde_Schwarz_FSV_Technical
+description: "Configure the Rohde Schwarz FSV connector: VISA connections, RF translation, model-specific frequency limits, diagnostics, and upgrade requirements."
 ---
 
 # Rohde Schwarz FSV
 
 ## About
 
-The Rohde Schwarz FSV is a signal and spectrum analyzer. This connector is a virtual connector that owns the device connection in C# using the Rohde & Schwarz RsInstrument (VISA) library, issuing SCPI commands to expose the device identity, current measurement settings, and live trace data in DataMiner.
+The **Rohde Schwarz FSV** connector monitors and controls R&S FSV signal and spectrum analyzers through SCPI over VISA. It provides live traces in the DataMiner Spectrum Analysis module, measurement settings, device identification, and installed options.
 
-> [!NOTE]
-> This connector is a single-element virtual/SCPI (VISA) connector. It does not use SNMP and does not export child elements (DVEs).
+The connector does not use SNMP or export DVE child elements. The instructions below describe version 2.0.1.1.
 
 ## Configuration
+
+This connector requires DataMiner 10.4.0.0 - 14003 or higher. Install a compatible VISA runtime, such as NI-VISA or R&S VISA, on every DataMiner Agent that hosts an element. VISA is not included in the connector package.
 
 ### Connections
 
 #### Virtual Connection
 
-This connector uses a virtual connection. The device connection is established from C# via the RsInstrument (VISA) library and is configured through the following parameters on the **General** page of the element:
+This connector uses a virtual connection. No polling connection is configured in the element creation wizard. The connector opens its own connection using the parameters on the **General** page.
 
-- **Device IP Address**: The IP address/host of the device.
-- **Device Port**: The IP port of the device, by default *5025* (used for the Raw Socket connection type).
-- **Connection Type**: The VISA connection type used to reach the device. The following options are supported:
-  - **VXI-11** (*0*)
-  - **Raw Socket** (*1*, default, port *5025*)
-  - **HiSLIP** (*2*)
+### Initialization
 
-### Web Interface
+1. Set **IP Address** to the address or hostname of the analyzer.
 
-The web interface is only accessible when the client machine has network access to the product.
+1. Set **Connection Type** to *VXI-11* (default), *HiSLIP*, or *Raw Socket*.
+
+   VXI-11 and HiSLIP are documented in the FSV manual. Verify the selected service is available on the instrument.
+
+1. For Raw Socket, set **Port** to the SCPI socket port configured on the analyzer.
+
+   An unset or out-of-range numeric port falls back to 5025. This port is not confirmed by the available FSV vendor documentation; do not assume it applies to every unit. VXI-11 and HiSLIP do not use **Port**.
+
+The connector will connect and populate **Manufacturer**, **Model**, **Serial Number**, **Firmware Version**, and **Installed Options**. Changing the address, port, or connection type closes the previous session and reconnects.
 
 ## How to Use
 
-On the **Spectrum Analyzer** page, you can find DataMiner's default spectrum analysis component, showing the live trace data captured from the device. For more information on how to work with this, refer to [Working with spectrum analyzer elements](https://aka.dataminer.services/Working_with_spectrum_analyzer_elements).
+### Spectrum Analysis
 
-On the **General** page, you can find device information such as the Manufacturer, Model, Serial Number, and Firmware Version, together with the current measurement settings: start/stop/center frequency, span, reference level and scale, sweep time and points, resolution bandwidth (RBW), video bandwidth (VBW), and input attenuation. You can enter new values for these settings and apply them to the device. A toggle button is available to enable or disable trace monitoring, which stops the periodic trace acquisition when only identity and settings are needed.
+Open the element in the Spectrum Analysis module to view traces and change center frequency, span, start/stop frequencies, attenuation, reference level, scale, RBW, VBW, sweep time, and sweep points. These settings are not standalone controls on the **General** page. See [Working with spectrum analyzer elements](https://aka.dataminer.services/Working_with_spectrum_analyzer_elements).
 
-On the **Web Interface** page, you can open the web interface of the device. Note that the client machine has to be able to access the device, as otherwise it will not be possible to open the web interface.
+Attenuation, RBW, VBW, and sweep time support *Auto*. The connector reads back the value chosen by the analyzer. The power unit is set to dBm when the analyzer reports another unit.
+
+### General Page
+
+- **Sweep Mode**: Select *Single* or *Continuous*. The connector retains the desired sweep-mode policy; a front-panel change can be restored at the next information poll.
+- **Zero Span Start Sweep**: Stop a pending acquisition, set span to zero, and acquire a time-domain trace at the center frequency. A rejected frequency set prevents the acquisition from starting.
+- **Preset**: Reset the device settings and read them back.
+- **Detector**: Select *Auto*, *Auto Peak*, *Positive Peak*, *Negative Peak*, *Sample*, *RMS*, *Average*, or *Quasipeak*. Quasipeak requires the relevant device option. The connector changes the detector only when you request it.
+- **LO Offset** and **LO Side**: Configure RF translation as described below.
+- **Last Rejected Setting**: Show the last rejected setting, with a timestamp and reason. A later successful setting does not clear this message.
+- **Debug**: Enable the diagnostics page temporarily.
+
+The connection check runs every 10 seconds, and the information poll runs every 5 minutes. Failed background connection attempts use a retry back-off up to 60 seconds. A connection-setting change retries immediately.
+
+### Working with RF Frequencies
+
+The analyzer measures the output of a downconverter in L-band or IF. With an LO configured, the Spectrum Analysis module shows RF frequencies instead:
+
+- **Low Side**: device frequency = RF - LO. For example, LO 9750 MHz and RF 10730 MHz tune the analyzer to 980 MHz.
+- **High Side**: device frequency = LO - RF. For example, LO 5150 MHz and RF 3900 MHz tune the analyzer to 1250 MHz. Start and stop are swapped, and the trace is reversed so RF increases from left to right.
+
+In zero span, the center is translated without reversing the time-domain trace. Span, bandwidths, attenuation, levels, sweep time, and sweep points are never translated. An LO Offset of 0 disables translation.
+
+1. Check that measurement points, spectrum scripts, and visual displays do not already apply an offset.
+
+   Applying a second offset would convert the same frequency twice.
+
+1. Set **LO Side** to match the downconverter.
+
+1. Set **LO Offset** in MHz, from 0 to 50000, with up to 3 decimal places.
+
+   The connector will republish the frequency readouts in RF. It will not retune the analyzer when an LO setting changes.
+
+1. Re-save spectrum presets that previously contained L-band frequencies so that they contain RF frequencies.
+
+### Setting Limits
+
+Frequency limits are selected from the model reported by `*IDN?`:
+
+| Model | Device frequency range |
+|-------|------------------------|
+| FSV3 | 10 Hz to 3 GHz |
+| FSV4 | 10 Hz to 4 GHz |
+| FSV7 | 10 Hz to 7 GHz |
+| FSV13 | 10 Hz to 13.6 GHz |
+| FSV30 | 10 Hz to 30 GHz |
+| FSV40 | 10 Hz to 40 GHz |
+
+FSVA models use the corresponding FSV limits. An unknown model uses the FSV30 limit; an identified but unsupported model is logged. This fallback does not establish support for another instrument.
+
+The connector translates and validates center, start, and stop before sending any frequency commands. When center and span are written together without start/stop, or when entering zero span, it also checks the span edges against 0 Hz to the model maximum. If validation fails, no frequency setting is sent; other settings can still be applied.
+
+These are DC-coupled frequency limits. The connector does not detect input coupling. After a preset, the instrument can be AC coupled, with a higher minimum frequency.
+
+Other exposed settings:
+
+- **Input attenuation**: *Auto*, or 0 to 75 dB, rounded up to 5 dB steps; 1 dB steps when **Installed Options** reports B25.
+- **Reference level**: -130 to +30 dBm. The actual device limit also depends on attenuation and preamplifier gain.
+- **Scale**: 1 to 20 dB/div.
+- **RBW and VBW**: *Auto*, or 1 Hz to 10 MHz in the exposed 1-3-10 sequence. This is a subset of the device bandwidth choices.
+- **Sweep time**: *Auto*, or 1 microsecond to 16000 seconds. The shortest times are for zero span; swept measurements have different limits.
+- **Sweep points**: 101 to 32001.
+
+Verify the attenuation range and option-dependent behavior on legacy FSV and FSVA units. The FSV data sheet version 13.00 does not cover every older model.
+
+### Debug Page
+
+Enable **Debug** on the **General** page when investigating a communication issue. Diagnostics turn off automatically after 30 minutes and are disabled after an element restart.
+
+The page provides connection and acquisition state, recent command headers and timings, a local TCP connection snapshot, and a restricted read-only query console. It does not provide an unrestricted SCPI terminal.
+
+Use **Raw Command** only while connected and no acquisition is pending. For example, send `*IDN?`, `*OPT?`, or `:FREQ:CENT?` and inspect **Raw Reply**. Frequency replies are device values, not translated RF values. Replies are limited to 256 characters, and the identity reply omits the serial field. Unsupported commands are rejected without being sent.
+
+**Refresh TCP Connections** inspects connections on the hosting DataMiner Agent only. It cannot show controllers running on other computers. Disable Debug after collecting evidence.
+
+### Upgrading from Version 2.0.0.x
+
+Version 2.0.1.1 starts a new range. Solutions pinned to range 2.0.0 must explicitly select 2.0.1.
+
+1. Check **Connection Type** after upgrading.
+
+   The default changes from Raw Socket to VXI-11. Existing Raw Socket elements must set **Connection Type** and **Port** explicitly.
+
+1. Check spectrum presets and scripts against the documented model and setting limits.
+
+   Values previously passed to the device can now be rejected by the connector. When an LO is configured, frequency inputs must be RF values.
+
+### Migrating Serial Elements
+
+Serial elements using versions 1.0.0.1 to 1.0.0.3 cannot be upgraded in place to the virtual connector. Recreate the element, configure its connection on the **General** page, reapply templates, and update consumers that reference the old element. Alarm and trend history is not transferred automatically.
+
+## Notes
+
+- The reference manual covers firmware 3.30 and higher. Compatibility with each firmware version and legacy instrument must be verified; the manual coverage is not a tested support matrix.
+- Only TRACE1 is acquired. Trace mode, sweep/average count, and automatic save/restore of device settings are not provided.
+- Long multi-sweep acquisitions configured outside the connector require separate verification.
+- Synchronous completion waits are capped at 420 seconds. The instrument accepts longer sweep settings, but an operation that needs a longer synchronous wait can still time out.
+- Do not use another controller to change settings during an active DataMiner acquisition.
