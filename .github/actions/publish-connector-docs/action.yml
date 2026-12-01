@@ -1,0 +1,34 @@
+name: Publish connector docs
+description: Upload connector docs and images with Azure OIDC
+
+inputs:
+  client_id:
+    description: Azure managed identity client ID
+    required: true
+  tenant_id:
+    description: Azure tenant ID
+    required: true
+  storage_account:
+    description: Target CatalogApi storage account
+    required: true
+  target_environment:
+    description: Catalog environment
+    required: true
+  base_sha:
+    description: Base commit for a dev or QA publish
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: azure/login@v2
+      with:
+        client-id: ${{ inputs.client_id }}
+        tenant-id: ${{ inputs.tenant_id }}
+        allow-no-subscriptions: true
+    - shell: bash
+      env:
+        BASE_SHA: ${{ inputs.base_sha }}
+        STORAGE_ACCOUNT: ${{ inputs.storage_account }}
+        TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
+      run: bash "$GITHUB_ACTION_PATH/publish.sh"
