@@ -4,8 +4,8 @@ set -euo pipefail
 fail() { echo "$*" >&2; exit 1; }
 
 case "$TARGET_ENVIRONMENT" in
-  dev|qa) api_host="api-${TARGET_ENVIRONMENT}.dataminer.services" ;;
-  prod) api_host="api.dataminer.services" ;;
+  dev|qa) api_host="${TARGET_ENVIRONMENT}.dataminer.services" ;;
+  prod) api_host="global.dataminer.services" ;;
   *) fail "Unsupported Catalog environment: $TARGET_ENVIRONMENT" ;;
 esac
 [[ "$STORAGE_ACCOUNT" =~ ^stcatalogapi${TARGET_ENVIRONMENT}weu[a-z0-9]+$ ]] ||
