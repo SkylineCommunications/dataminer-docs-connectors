@@ -1,73 +1,53 @@
 ---
 uid: Connector_help_Evertz_Scorpion_18
+description: Monitor Evertz Scorpion 18 chassis health, optical signals, route status, and device faults to support reliable media transport.
 ---
 
 # Evertz Scorpion 18
 
-This protocol is used to monitor the Evertz Scorpion 18 device.
-
-The SCORPION-X18 Media Processing Platform is a high-density signal conversion, video processing, routing, aggregation, and transport platform capable of simultaneously transporting video, audio and data over traditional dark fiber and/or managed IP networks. Using SCORPION Mini I/O modules, the SCORPION-X18 is highly flexible and can accommodate 12G/6G/3G/HD/SD-SDI, DVB-ASI, 10/100/1000 MbE, 10 GbE, analog/AES/MADI audio, HDMI, intercom, serial data, and Telco interfaces. An on-board 12G crosspoint allows uncompressed routing internal to the chassis.
-
 ## About
 
-### Version Info
+The Evertz SCORPION-X18 is a modular media processing platform that carries video, audio, and data across fiber and IP networks. Its interchangeable modules support signal conversion, processing, and routing within the chassis.
 
-| Range                | Key Features     | Based on     | System Impact     |
-|----------------------|------------------|--------------|-------------------|
-| 1.0.0.x [SLC Main]   | Initial version  | -            | -                 |
+The **Evertz Scorpion 18** connector helps you keep this platform ready for production by bringing chassis health, optical signal conditions, route status, and device faults into one view. You can investigate missing signals and identify hardware that needs attention without checking each component separately.
 
-### System Info
+## Key Features
 
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
+- **Chassis Health at a Glance**: Check power supplies, fans, module status, and module temperatures to identify hardware issues that could affect media transport.
 
-## Configuration
+- **Optical Signal Visibility**: Inspect optical power, input signal presence, and video presence and rate on supported channels to narrow down missing or weak signals.
 
-### Connections
+- **Route Management and Verification**: Review input and output availability, change an output's source, and check the reported route state to confirm the connection inside the chassis.
 
-#### SNMP Main Connection
+- **Component-Level Fault Tracking**: View frame, module, and optical transceiver faults alongside recent device notifications to identify the affected component and follow fault and recovery events.
 
-This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
+## Use Cases
 
-SNMP CONNECTION:
+### Investigate a Missing Video Feed
 
-- **IP address/host**: The polling IP or URL of the destination.
-- **IP port**: The IP port of the destination
+**Challenge**: A feed passing through a SCORPION-X18 is missing, and you need to determine whether the problem involves the incoming signal, an optical connection, or the route inside the chassis.
 
-SNMP Settings:
+**Solution**: Use the connector to check signal and video presence, inspect optical power, and review the affected output's route source and state.
 
-- **Get community string**: The community string used when reading values from the device (default: *public*).
-- **Set community string**: The community string used when setting values on the device (default: *private*).
+**Benefit**: Narrow the investigation to the relevant signal or connection, reducing time spent checking unrelated parts of the platform.
 
-#### SNMP Redundant2 Connection
+### Keep a Shared Media Chassis Ready for Production
 
-This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
+**Challenge**: A single SCORPION-X18 can support multiple media feeds, so a power, cooling, or module fault can put more than one feed at risk.
 
-SNMP CONNECTION:
+**Solution**: Review power supply and fan status, module temperatures, and component faults. Use recent device notifications to see which faults have appeared or cleared.
 
-- **IP address/host**: The polling IP or URL of the destination.
-- **IP port**: The IP port of the destination.
+**Benefit**: Identify the hardware that needs attention and prioritize maintenance to help avoid wider disruption.
 
-SNMP Settings:
+## Technical Reference
 
-- **Get community string**: The community string used when reading values from the device (default: *public*).
-- **Set community string**: The community string used when setting values on the device (default: *private*).
+### Prerequisites
 
-### Initialization
+- **An Evertz SCORPION-X18 with SNMP access** is required to read device status. Available measurements depend on the installed modules and optical transceivers.
 
-No extra configuration is needed.
+- **Network access and SNMP credentials** are required for monitoring. Write access is needed only when you use the connector's configuration controls.
 
-### Web Interface
+- **DataMiner 10.4.0.0 (build 14003) or later** is required for connector version 1.0.0.3.
 
-The web interface is only accessible when the client machine has network access to the product.
-
-## How to use
-
-The element created with this connector has several data pages:
-
-- The **General** page displays the uptime, ID, name, and location of the system.
-- The **System** page displays information about the different system configuration options.
-- On the **Network Management**, **Time Management**, and **SFP** pages, you can find numerous tables with information related to these topics.
-- On the **Module, Frame Status, Diagnostic** and **Network Diagnostic** pages, you can find various tables with information and settings related to these subjects.
-- The **Traps** and **Notify** pages display tables where you can read/change the state and value of traps.
+> [!NOTE]
+> For connection settings, redundant polling, and guidance on the monitoring pages, refer to the [technical documentation](xref:Connector_help_Evertz_Scorpion_18_Technical).
