@@ -15,8 +15,8 @@ inputs:
     description: Catalog environment
     required: true
   base_sha:
-    description: Base commit for a dev or QA publish
-    default: ''
+    description: Main commit before the changes to publish
+    required: true
 
 runs:
   using: composite

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       target_environment:
-        description: Dev or QA publish, or prod smoke test
+        description: Environment to publish to
         required: true
         type: choice
         options:
@@ -12,7 +12,8 @@ on:
           - qa
           - prod
       base_sha:
-        description: Main commit before the changes to publish (required for dev and QA)
+        description: Full SHA of the main commit before the changes to publish
+        required: true
         type: string
 
 permissions:
@@ -41,12 +42,13 @@ jobs:
           target_environment: ${{ inputs.target_environment }}
           base_sha: ${{ inputs.base_sha }}
 
-  prod_smoke:
+  prod:
     if: github.ref == 'refs/heads/main' && inputs.target_environment == 'prod'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/publish-connector-docs
         with:
@@ -54,3 +56,4 @@ jobs:
           tenant_id: ${{ vars.AZURE_TENANT_ID }}
           storage_account: ${{ vars.AZURE_STORAGE_ACCOUNT }}
           target_environment: prod
+          base_sha: ${{ inputs.base_sha }}

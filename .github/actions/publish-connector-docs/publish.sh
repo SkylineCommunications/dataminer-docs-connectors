@@ -19,19 +19,10 @@ blob() {
 }
 
 temp=$(mktemp -d)
-smoke_doc=''
-smoke_image=''
-cleanup() {
-  local status=$?
-  if [[ -n "$smoke_doc" ]]; then blob delete docs "$smoke_doc" --output none || status=1; fi
-  if [[ -n "$smoke_image" ]]; then blob delete images "$smoke_image" --output none || status=1; fi
-  rm -r -- "$temp" || status=1
-  exit "$status"
-}
-trap cleanup EXIT
+trap 'rm -r -- "$temp"' EXIT
 
 upload() {
-  local container=$1 name=$2 file=$3 overwrite=$4
+  local container=$1 name=$2 file=$3
   local -a options=()
   if [[ "$container" == docs ]]; then
     sed -E \
@@ -41,27 +32,9 @@ upload() {
     file="$temp/rendered.md"
     options=(--content-type text/plain)
   fi
-  blob upload "$container" "$name" --file "$file" --overwrite "$overwrite" --output none "${options[@]}"
+  blob upload "$container" "$name" --file "$file" --overwrite true --output none "${options[@]}"
   printf 'Uploaded %s/%s\n' "$container" "$name"
 }
-
-if [[ "$TARGET_ENVIRONMENT" == prod ]]; then
-  [[ -z "$BASE_SHA" ]] || fail "Prod only supports a smoke test; leave base_sha blank."
-  prefix="_publish-smoke/${GITHUB_RUN_ID:?}/${GITHUB_RUN_ATTEMPT:?}"
-  printf '![Smoke](~/connector/images/%s/image.png)\n' "$prefix" > "$temp/doc.md"
-  printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aOSsAAAAASUVORK5CYII=' \
-    | base64 --decode > "$temp/image.png"
-  upload images "$prefix/image.png" "$temp/image.png" false
-  smoke_image="$prefix/image.png"
-  upload docs "$prefix/doc.md" "$temp/doc.md" false
-  smoke_doc="$prefix/doc.md"
-  blob download docs "$smoke_doc" --file "$temp/download.md" --output none
-  blob download images "$smoke_image" --file "$temp/download.png" --output none
-  cmp "$temp/rendered.md" "$temp/download.md"
-  cmp "$temp/image.png" "$temp/download.png"
-  echo "Prod smoke test verified both uploads."
-  exit 0
-fi
 
 [[ "$BASE_SHA" =~ ^[a-fA-F0-9]{40}$ ]] || fail "Enter a full commit SHA for base_sha."
 git merge-base --is-ancestor "$BASE_SHA" HEAD || fail "base_sha must be an ancestor of HEAD."
@@ -84,7 +57,7 @@ done < "$temp/changes"
 
 for i in "${!paths[@]}"; do
   path=${paths[i]}
-  if [[ -f "$path" ]]; then upload "${containers[i]}" "${path##*/}" "$path" true; fi
+  if [[ -f "$path" ]]; then upload "${containers[i]}" "${path##*/}" "$path"; fi
 done
 for i in "${!paths[@]}"; do
   path=${paths[i]}
