@@ -9,7 +9,7 @@ description: "Configure the Rohde Schwarz FSV connector: VISA connections, RF tr
 
 The **Rohde Schwarz FSV** connector monitors and controls R&S FSV signal and spectrum analyzers through SCPI over VISA. It provides live traces in the DataMiner Spectrum Analysis module, measurement settings, device identification, and installed options.
 
-The connector does not use SNMP or export DVE child elements. The instructions below describe version 2.0.1.1.
+The connector does not use SNMP or export DVE child elements. The instructions below describe version 2.0.0.2.
 
 ## Configuration
 
@@ -25,7 +25,7 @@ This connector uses a virtual connection. No polling connection is configured in
 
 1. Set **IP Address** to the address or hostname of the analyzer.
 
-1. Set **Connection Type** to *VXI-11* (default), *HiSLIP*, or *Raw Socket*.
+1. Set **Connection Type** to *Raw Socket* (default), *VXI-11*, or *HiSLIP*.
 
    VXI-11 and HiSLIP are documented in the FSV manual. Verify the selected service is available on the instrument.
 
@@ -34,6 +34,8 @@ This connector uses a virtual connection. No polling connection is configured in
    An unset or out-of-range numeric port falls back to 5025. This port is not confirmed by the available FSV vendor documentation; do not assume it applies to every unit. VXI-11 and HiSLIP do not use **Port**.
 
 The connector will connect and populate **Manufacturer**, **Model**, **Serial Number**, **Firmware Version**, and **Installed Options**. Changing the address, port, or connection type closes the previous session and reconnects.
+
+On startup or reconnect, the connector reads the existing spectrum settings without retuning the analyzer. For a planned restart, close open Spectrum Analysis cards and reopen them after the element has populated its settings. You do not need to use **Apply all** to read the settings.
 
 ## How to Use
 
@@ -46,7 +48,7 @@ Attenuation, RBW, VBW, and sweep time support *Auto*. The connector reads back t
 ### General Page
 
 - **Sweep Mode**: Select *Single* or *Continuous*. The connector retains the desired sweep-mode policy; a front-panel change can be restored at the next information poll.
-- **Zero Span Start Sweep**: Stop a pending acquisition, set span to zero, and acquire a time-domain trace at the center frequency. A rejected frequency set prevents the acquisition from starting.
+- **Zero Span Start Sweep**: Stop a pending spectrum acquisition, set span to zero, and acquire a time-domain trace at the center frequency. The connector rejects a second start while a zero span trace is being collected. A rejected frequency set prevents the acquisition from starting.
 - **Preset**: Reset the device settings and read them back.
 - **Detector**: Select *Auto*, *Auto Peak*, *Positive Peak*, *Negative Peak*, *Sample*, *RMS*, *Average*, or *Quasipeak*. Quasipeak requires the relevant device option. The connector changes the detector only when you request it.
 - **LO Offset** and **LO Side**: Configure RF translation as described below.
@@ -118,11 +120,7 @@ Use **Raw Command** only while connected and no acquisition is pending. For exam
 
 ### Upgrading from Version 2.0.0.x
 
-Version 2.0.1.1 starts a new range. Solutions pinned to range 2.0.0 must explicitly select 2.0.1.
-
-1. Check **Connection Type** after upgrading.
-
-   The default changes from Raw Socket to VXI-11. Existing Raw Socket elements must set **Connection Type** and **Port** explicitly.
+Version 2.0.0.2 retains the Raw Socket default and the 5025 port fallback. Explicitly configured connection types and ports are unchanged.
 
 1. Check spectrum presets and scripts against the documented model and setting limits.
 

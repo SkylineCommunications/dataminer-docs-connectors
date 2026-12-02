@@ -54,7 +54,7 @@ The connector communicates over the network through VISA. It selects the frequen
 - A compatible VISA runtime, such as NI-VISA or R&S VISA, on every DataMiner Agent that hosts an element.
 - Network access from the DataMiner Agent to the analyzer.
 
-Configure the connection on the **General** page. VXI-11 is the default in version 2.0.1.1. The vendor reference covers firmware 3.30 and higher; this is not a verified compatibility range for every FSV or FSVA model.
+Configure the connection on the **General** page. Raw Socket is the default; select VXI-11 or HiSLIP if required by the analyzer. The vendor reference covers firmware 3.30 and higher; this is not a verified compatibility range for every FSV or FSVA model.
 
 > [!NOTE]
 > For detailed configuration and usage instructions, refer to the [technical documentation](xref:Connector_help_Rohde_Schwarz_FSV_Technical).
