@@ -1,90 +1,49 @@
 ---
 uid: Connector_help_Evertz_ev670-X30-HW_evVIP
+description: Monitor Evertz evVIP picture, audio, captions, and IP delivery, and manage multiviewer layouts to keep broadcast feeds ready for production.
 ---
 
 # Evertz ev670-X30-HW evVIP
 
-This connector can be used to monitor and configure the Evertz ev670-X30-HW evVIP. This is a virtualized media processing platform that allows users to move to an infrastructure where essential core broadcast services can be applied on a generic hardware platform when required.
-
 ## About
 
-### Version Info
+The Evertz ev670-X30-HW evVIP provides multiviewer and media monitoring functions on Evertz's virtualized media processing platform. It helps broadcast teams oversee multiple feeds while checking the picture, audio, and accompanying program information.
 
-| Range | Key Features | Based on | System Impact |
-|--|--|--|--|
-| 1.0.0.x | Initial implementation. | - | - |
-| 1.0.1.x [SLC Main] | Only allows SNMPv2 and SNMPv3. | 1.0.0.4 | Removes support for SNMPv1. |
-| 1.1.1.x | New firmware support. | 1.0.2.2 | Various changes to parameter descriptions, discrete values, and layout. |
-| 1.1.2.x | Removed parameters. | 1.1.1.1 | You may need to reconfigure filters, automation scripts, visual overviews, reports, Web API applications, etc. |
+The **Evertz ev670-X30-HW evVIP** connector brings those checks and the platform's configuration controls into DataMiner. You can identify feeds that need attention, investigate delivery problems, and select existing multiviewer layouts to suit the production.
 
-### Product Info
+## Key Features
 
-| Range     | Supported Firmware     |
-|-----------|------------------------|
-| 1.0.0.x   | -                      |
-| 1.0.1.x   | -                      |
-| 1.1.1.x   | -                      |
-| 1.1.2.x   | -                      |
+- **Picture and Audio Quality Checks**: Review lost, frozen, or black video and missing, silent, or excessive audio. Adjust detection durations and loudness thresholds to reflect what is acceptable for each feed.
 
-### System Info
+- **Visibility Beyond Picture and Sound**: Check for missing captions, text, and timecode, and review program and advertising cue events so that important accompanying information is not overlooked.
 
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
-| 1.0.1.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.1.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.2.x   | No                  | Yes                     | -                     | -                       |
+- **Multiviewer Output Management**: Select from the device's existing layouts and adjust output resolution, rotation, and video and audio destinations to match the viewing setup.
 
-## Configuration
+- **IP Feed Delivery Diagnostics**: Inspect stream bandwidth, packet sequence errors, arrival timing, delay, and changes between receiving ports to help distinguish a content problem from a delivery problem.
 
-### Connections
+## Use Cases
 
-#### SNMP Main Connection
+### Investigate a Feed That Looks or Sounds Wrong
 
-This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
+**Challenge**: A feed is frozen, black, or silent, but the presence of an incoming stream alone does not explain what has gone wrong.
 
-SNMP CONNECTION:
+**Solution**: Check the affected input's picture and audio fault states alongside its bandwidth, packet errors, and delivery timing. Review caption and timecode faults when accompanying information is also affected.
 
-- **IP address/host**: The polling IP or URL of the destination.
-- **IP port**: The IP port of the destination.
-- **Bus address**: The bus address of the device.
+**Benefit**: Narrow the investigation to the content or its delivery, helping you direct corrective action to the right part of the broadcast chain.
 
-SNMP Settings:
+### Prepare Multiviewer Outputs for a Different Production
 
-- **Get community string**: The community string used when reading values from the device (default: *public*).
-- **Set community string**: The community string used when setting values on the device (default: *private*).
+**Challenge**: A change in production requires a different viewing layout or output destination, and you need to confirm that the monitoring setup matches the new requirements.
 
-### Web Interface
+**Solution**: Select an existing layout, adjust the output settings and destinations, and give inputs recognizable descriptions. Review the feeds' monitoring settings before production begins.
 
-The web interface is only accessible when the client machine has network access to the product.
+**Benefit**: Adapt the viewing setup without rebuilding layouts and make it easier to identify the feeds that need attention during production.
 
-## How to use
+## Technical Reference
 
-The connector polls most of the tables using subtable functionalities to reduce the amount of time it takes to poll tables and also to poll essential rows.
+### Prerequisites
 
-In range **1.1.1.x**, the following pages are available in the element:
+- **DataMiner 10.3.3.0 (build 12753) or later** is required for connector version 1.2.0.2.
 
-- **General**: Includes general parameters such as Serial Number and MAC Address.
-- **System**: Includes the Data Port Control table as well as some controls such as Reboot, Trap Port Select, System Mode, and various monitoring controls.
-- **System Data Port**: Includes the System Data Port Monitor and QSFP Monitor tables.
-- **PTP Control**: Includes various PTP-related configuration parameters.
-- **System Time Management**: Includes various time and NTP configurables.
-- **UMD Control**: Includes the UMD Control and Dynamic Input tables.
-- **Input Monitor**: Includes various monitor tables for Input/Video/ANC/Audio.
-- **Video Input Control**: Includes the Input Control and Video Input Control tables. The **Input Control Table** is where you **set the custom description for all input tables**.
-- **Audio Input Control**: Includes the Audio Input Control and Audio Shuffle Control tables.
-- **ANC Input Control**: Includes the ANC Input Control table.
-- **Input Properties Control**: Includes the Input Properties control table.
-- **System Notify**: Includes the Data Port and System Notify tables, as well as CPU configurables.
-- **Video Notify**: Includes the Video Monitoring Control and Video Notify tables. As of 1.1.1.x, each row in the Video Notify table represents an input instead of an input fault. The **individual fault statuses** can be found in the **columns**.
-- **Audio Notify**: Includes the Audio Monitoring Control and Audio Channel/Group Notify tables. As of 1.1.1.x, each row in the Audio Notify table represents an input instead of an input fault. The original table is also split into the Channel and Group tables based on the fault types. The **individual fault statuses** can be found in the **columns**.
-- **System Monitor**: Includes the various system monitoring parameters.
-- **Output Control**: Includes the Output Control, Output Video IP Control, Output Audio, and Layout Control tables.
-- **Advanced Notify Control**: Includes the Picture Level, CC, TXT, Nielsen, EIA 708, ANC, LTC, Video, and Scte 104 control tables.
-- **Advanced Notify**: Includes the Advanced Notify table. As of 1.1.1.x, each row in this table represents an input instead of an input fault. The **individual fault statuses** can be found in the **columns**.
-- **Advanced Loudness**: Includes the Audio Loudness Control/Audio Loudness tables.
-- **Advanced Loudness Notify**: Includes the Audio Loudness Notify table.
-- **NMOS Control**: Contains various NMOS configurables.
-- **Output Encoder**: New for 1.1.1.x. Includes the Output Encoder control table.
-- **Input Control**: New for 1.1.1.x. Includes the Input Video, Input Audio, and Input ANC Control tables, as well as the Input Video/Audio/ANC Notify tables.
-- **Traps**: Includes the Traps Log table and trap control parameters.
+> [!NOTE]
+> For connection settings, monitoring setup, and guidance on the available pages, refer to the [technical documentation](xref:Connector_help_Evertz_ev670-X30-HW_evVIP_Technical).
