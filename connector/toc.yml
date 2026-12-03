@@ -10218,6 +10218,9 @@
     topicUid: Connector_help_TAG_Video_Systems_MBC-7000
   - name: TAG Video Systems MCM-9000
     topicUid: Connector_help_TAG_Video_Systems_MCM-9000
+    items:
+    - name: TAG Video Systems MCM-9000 Technical
+      topicUid: Connector_help_TAG_Video_Systems_MCM-9000_Technical
   - name: TAG Video Systems MCM-9000 Syslog-Only
     topicUid: Connector_help_TAG_Video_Systems_MCM-9000_Syslog-Only
   - name: TAG Video Systems MCR-6000
