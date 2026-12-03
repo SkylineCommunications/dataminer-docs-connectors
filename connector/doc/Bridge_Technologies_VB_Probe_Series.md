@@ -42,6 +42,20 @@ This integration allows you to monitor and control **Bridge Technologies probe**
 
 - **Probe licenses**: Some of the features available in the connector require an active license on the probe, e.g., ETR, OTT, etc.
 
+ - **Firmware 5.4** or higher is required, and the following probe models are supported:
+ 
+   - Bridge Technologies VB120
+   - Bridge Technologies VB220
+   - Bridge Technologies VB240
+   - Bridge Technologies VB242
+   - Bridge Technologies VB250
+   - Bridge Technologies VB252
+   - Bridge Technologies VB260
+   - Bridge Technologies VB262
+   - Bridge Technologies VB270
+   - Bridge Technologies VB272
+   - Bridge Technologies VB330
+   - Bridge Technologies VB258
+
 > [!NOTE]
 > For detailed technical information, refer to our [technical documentation](xref:Connector_help_Bridge_Technologies_VB_Probe_Series_Technical).
-
