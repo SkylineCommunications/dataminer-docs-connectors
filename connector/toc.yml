@@ -10499,6 +10499,9 @@
     topicUid: Connector_help_Telenet_eMTA_Collector
   - name: Telenet Eos XAP
     topicUid: Connector_help_Telenet_Eos_XAP
+    items:
+    - name: Telenet Eos XAP Technical
+      topicUid: Connector_help_Telenet_Eos_XAP_Technical
   - name: Telenet EPM Platform FTTH WM
     topicUid: Connector_help_Telenet_EPM_Platform_FTTH_WM
   - name: Telenet Frontend Inform Sender
