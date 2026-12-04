@@ -35,6 +35,10 @@ To enable monitoring for a Rohde & Schwarz Prismon element:
 
 The table also shows the element name, state, and alarm level. Use the **Reinitialize** button on the **General** page to rerun the initialization logic after changing the monitored elements.
 
+#### Verification Timeout
+
+On the **Elements** page, configure **Set Verification Timeout** to set the maximum time the mapper waits for each InterApp write reply from a Prismon element. The default is *30 seconds*, and the accepted range is *1-300 seconds*. The mapper loads the saved value during initialization and applies changes immediately.
+
 #### Mappings
 
 ##### Manual Configuration
