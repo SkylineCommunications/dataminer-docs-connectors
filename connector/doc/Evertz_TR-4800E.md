@@ -9,7 +9,7 @@ description: "Monitor GPI inputs and control GPO tally outputs of the Evertz TR-
 
 The Evertz TR-4800E is an Ethernet-controlled tally router with 32 general-purpose inputs (GPIs) and 48 general-purpose outputs (GPOs). With the +BP16 option, it has up to 64 of each. It is the successor of the TR-3200E.
 
-This connector uses the Quartz protocol over TCP/IP to poll the status of all GPIs and GPOs, process unsolicited tally updates from the device, and switch GPO tallies on or off. Tallies can be switched manually, by Automation scripts, or at a scheduled time through a command table.
+This connector uses the Quartz protocol over TCP/IP to poll the status of all GPIs and GPOs, process unsolicited tally updates from the device, and switch GPO tallies on or off. Tallies can be switched manually, by automation scripts, or at a scheduled time through a command table.
 
 ## Key Features
 
@@ -29,7 +29,7 @@ This connector uses the Quartz protocol over TCP/IP to poll the status of all GP
 
 **Challenge**: Studio tally lights and on-air signals must be switched reliably when a production goes live.
 
-**Solution**: Operators switch the GPO tallies from the Outputs table, or an Automation script switches several tallies at once.
+**Solution**: Operators switch the GPO tallies from the Outputs table, or an automation script switches several tallies at once.
 
 **Benefit**: Tally control is centralized in DataMiner, next to the rest of the broadcast chain.
 
@@ -37,7 +37,7 @@ This connector uses the Quartz protocol over TCP/IP to poll the status of all GP
 
 **Challenge**: Tallies need to go on and off at exact times that follow the broadcast schedule, without manual intervention.
 
-**Solution**: An Automation script adds scheduled ON and OFF commands to the command table, and the connector executes them at the scheduled time.
+**Solution**: An automation script adds scheduled ON and OFF commands to the command table, and the connector executes them at the scheduled time.
 
 **Benefit**: Fewer manual actions and fewer mistakes during live transitions.
 
@@ -49,11 +49,11 @@ This connector uses the Quartz protocol over TCP/IP to poll the status of all GP
 
 **Benefit**: Operators see GPI changes in DataMiner and can use them for alarms and correlation.
 
-## Technical Reference
-
-### Prerequisites
+## Prerequisites
 
 - **An Evertz TR-4800E** reachable over TCP/IP from the DataMiner Agent, with Quartz control enabled.
+
+## Technical Reference
 
 > [!NOTE]
 > For detailed technical information, refer to our [technical documentation](xref:Connector_help_Evertz_TR-4800E_Technical).

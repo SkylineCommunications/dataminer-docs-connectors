@@ -23,11 +23,10 @@ This connector uses a smart-serial connection over TCP/IP and requires the follo
 
   - **IP address/host**: The IP address of the TR-4800E.
   - **IP port**: The Quartz control port of the device, by default *9676*.
-  - **Bus address**: Not required.
 
 ### Initialization
 
-On the **General** page, set **General Purpose Inputs** and **General Purpose Outputs** to the number of GPIs and GPOs of the device (1 to 64, by default *64*). The **Inputs** and **Outputs** tables are created based on these values.
+On the **General** page, set **General Purpose Inputs** and **General Purpose Outputs** to the number of GPIs and GPOs of the device (1 to 64, by default 64). The **Inputs** and **Outputs** tables are created based on these values.
 
 ### Automation Scripts
 
@@ -64,7 +63,7 @@ The **GPI Outputs** table shows the status of each output. Use the **Status** to
 Commands added through parameters 9201 and 9202 appear in the **Command Table** with the scheduled **Time**, the **Command** (the ports), the **Command Action** (*ON* or *OFF*), and **Sent**:
 
 - *No*: The command has not been executed yet.
-- *Yes*: The command was executed.
+- *Yes*: The command has been executed.
 - *Fail*: The command could not be executed.
 
 While the table contains commands, the connector checks it every 300 ms. A command is executed when its scheduled time is reached (up to 10 seconds late). Commands with an invalid time are removed immediately. Every minute, executed commands and commands that are more than 2 minutes overdue are removed from the table. When the table is empty, the check stops until a new command is added.
