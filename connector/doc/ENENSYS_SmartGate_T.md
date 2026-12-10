@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_ENENSYS_SmartGate_T
-description: Monitor ENENSYS SmartGate T DVB-T/DTMB SFN adapters in DataMiner, with visibility into alarms, logs, GPS, device health, and IP statistics.
+description: "Monitor ENENSYS SmartGate T DVB-T/DTMB SFN adapters in DataMiner, with visibility into alarms, logs, GPS, device health, and IP statistics."
 ---
 
 # ENENSYS SmartGate T
@@ -19,7 +19,7 @@ The ENENSYS SmartGate T connector brings DVB-T/DTMB SFN adapter status and opera
 
 ## Use Cases
 
-### Monitor broadcast equipment health
+### Monitor Broadcast Equipment Health
 
 **Challenge**: A transmission path can be affected by device health or timing issues that are difficult to spot across equipment.
 
@@ -27,7 +27,7 @@ The ENENSYS SmartGate T connector brings DVB-T/DTMB SFN adapter status and opera
 
 **Benefit**: Operators can review relevant health and timing indicators alongside other monitored infrastructure.
 
-### Investigate IP transport issues
+### Investigate IP Transport Issues
 
 **Challenge**: Packet loss, jitter, or insufficient bitrate can affect the quality of an IP stream.
 
@@ -35,7 +35,7 @@ The ENENSYS SmartGate T connector brings DVB-T/DTMB SFN adapter status and opera
 
 **Benefit**: Operators can use device-reported transport statistics to support troubleshooting.
 
-### Review alarms and device events
+### Review Alarms and Device Events
 
 **Challenge**: Active alarms and historical events may need to be reviewed or delivered to monitoring destinations.
 
@@ -47,16 +47,16 @@ The ENENSYS SmartGate T connector brings DVB-T/DTMB SFN adapter status and opera
 
 ### Prerequisites
 
-- DataMiner 10.4.0.0 build 14003 or later.
+- DataMiner 10.4.0/10.4.1 or higher.
 - SNMPv2c connectivity to the device. The default SNMP port is UDP 161.
-- An SNMP read community is required for monitoring. An SNMP write community is required for configuration changes and device controls.
+- An SNMP read community string is required for monitoring. An SNMP write community string is required for configuration changes and device controls.
 
-### Monitored information and controls
+### Monitored Information and Controls
 
 The connector provides pages for general device information, system and GPS status, alarms and logs, IP statistics, IP configuration, and polling. Network and IP configuration data are read-only. Available controls include rebooting the device, clearing logs, and managing trap destinations.
 
 The Polling page lets operators configure each dataset's interval and enabled state, or poll an enabled dataset on demand. Polling intervals and enabled states are retained across element restarts.
 
-### Security and compatibility
+### Security
 
-SNMPv2c traffic is not encrypted. Use network controls appropriate to your deployment. Firmware compatibility has not been verified; the repository does not specify a supported firmware range.
+SNMPv2c traffic is not encrypted. Use network controls appropriate to your deployment.
