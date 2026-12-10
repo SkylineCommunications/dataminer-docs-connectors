@@ -1,5 +1,6 @@
 ---
-uid: Connector_marketing_Ateme_Titan_Live
+uid: Connector_help_Ateme_Titan_Live
+description: "Monitor Ateme Titan Live encoding services in DataMiner, including service status, stream details, signal paths, controls, and hardware health."
 ---
 
 # Ateme Titan Live
@@ -26,7 +27,7 @@ The Ateme Titan Live is a live video encoding platform that turns SDI and IP vid
 
 ## Use Cases
 
-### Keeping Live Channels On Air
+### Keeping Live Channels on Air
 
 **Challenge**: Live channels cannot afford downtime. Operators need to know immediately when an input is lost or a service stops streaming, and they need to act fast.
 
@@ -53,4 +54,4 @@ The Ateme Titan Live is a live video encoding platform that turns SDI and IP vid
 ## Technical Reference
 
 > [!NOTE]
-> For detailed technical information, refer to our [technical documentation](xref:Connector_help_Ateme_Titan_Live).
+> For detailed technical information, refer to our [technical documentation](xref:Connector_help_Ateme_Titan_Live_Technical).
