@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_Calian_Decimator_Technical
-description: "Configure the Calian Decimator connector in DataMiner: socket API connection, Spectrum Analysis usage, ports, and down converter offsets."
+description: "Configure the Calian Decimator connector in DataMiner: socket API connection, Spectrum Analysis usage, ports, and downconverter offsets."
 ---
 
 # Calian Decimator
@@ -12,7 +12,7 @@ The Calian Multiport Decimator D4 is an FFT-based spectrum analyzer with 4 or 8 
 The connector does not export child elements (DVEs).
 
 > [!NOTE]
-> Calian was formerly SED Systems. The [SED Decimator 8 port](xref:Connector_help_SED_Decimator_8_port) and [SED Decimator 16 port](xref:Connector_help_SED_Decimator_16_port) connectors are separate connectors.
+> Calian was formerly named SED Systems. The [SED Decimator 8 port](xref:Connector_help_SED_Decimator_8_port) and [SED Decimator 16 port](xref:Connector_help_SED_Decimator_16_port) connectors are separate connectors.
 
 ## Configuration
 
@@ -20,12 +20,11 @@ The connector does not export child elements (DVEs).
 
 #### Serial Connection
 
-This connector uses a serial connection over TCP/IP (**IP Connection**) and requires the following input during element creation:
+This connector uses a serial connection over TCP/IP and requires the following input during element creation:
 
 - **Type of port**: *TCP/IP*. Other port types are not available.
 - **IP address/host**: The management IP address of the D4.
 - **IP port**: *9784*. This is the port of the legacy socket API. The field cannot be changed.
-- **Bus address**: Not required.
 
 The legacy socket API has no authentication, so no credentials are needed.
 
@@ -60,18 +59,18 @@ Keep the following in mind:
 
 ### Frequency Limits
 
-The connector checks every frequency change before it sends anything to the device. It uses the frequency and span limits reported by the device. Until the device has reported its limits, the connector uses 5 MHz to 6.5 GHz. With a down converter offset, the valid range is the device range plus the offset of the active input.
+The connector checks every frequency change before it sends anything to the device. It uses the frequency and span limits reported by the device. Until the device has reported its limits, the connector uses 5 MHz to 6.5 GHz. With a downconverter offset, the valid range is the device range plus the offset of the active input.
 
 - **Center frequency out of range**: The whole change is rejected and nothing is sent. The center frequency, span, RBW, and VBW go back to the values confirmed by the device, and the reason is logged in the element log.
 - **Span**: A span outside the device limits is replaced by the last confirmed span. The span is also reduced when needed, so that the start and stop frequencies stay inside the valid range.
 - **Start and stop frequency**: These are calculated from the center frequency and span confirmed by the device. They only change after the device confirms the new settings.
 
-### Down Converter Offset
+### Downconverter Offset
 
-When a down converter is placed in front of an input, enter its offset so that you see and set RF frequencies:
+When a downconverter is placed in front of an input, enter its offset so that you see and set RF frequencies:
 
 1. Go to the **Ports** page.
-1. In the **Switch Ports** table, enter the **Down Converter Frequency Offset** in MHz for each input that has a down converter.
+1. In the **Switch Ports** table, enter the **Down Converter Frequency Offset** in MHz for each input that has a downconverter.
 1. On the **General** page, select the input with **Active Switch**.
 
    The center, start, and stop frequency in the Spectrum Analysis module will now include the offset of the active input.
@@ -81,19 +80,19 @@ The connector applies the offset as follows:
 - The offset is added to the device frequency to show the RF frequency: RF = device frequency + offset. When you set a center frequency, the offset is subtracted before the value is sent to the device.
 - The span is never changed by the offset.
 - An offset of *0* means no translation.
-- Only low-side conversion is supported. The connector has no LO Side setting and does not reverse the trace, so high-side (spectrum inverting) down converters are not supported.
+- Only low-side conversion is supported. The connector has no LO Side setting and does not reverse the trace, so high-side (spectrum inverting) downconverters are not supported.
 
-> [!WARNING]
-> Do not also configure a down converter frequency on the D4 itself (web GUI, **Calibration** tab). The D4 then adds its own value as well, and the offset is counted twice. Use either the connector offset or the device setting, not both.
+> [!IMPORTANT]
+> Do not also configure a downconverter frequency on the D4 itself (web GUI, **Calibration** tab). The D4 then adds its own value as well, and the offset is counted twice. Use either the connector offset or the device setting, not both.
 
 ### General Page
 
-This page shows the active input and the device status, and contains the main device settings:
+This page shows the active input and the device status, and it contains the main device settings:
 
 - **Active Switch** and **Active Switch Port Name**: The selected input. Use **Active Switch** to select another input.
 - **Spectral Inversion**, **Reference Clock**, **Attenuation Mode**, and **Attenuation Level**: Device settings. The attenuation range is read from the device.
 - **Detector**: Select *Average* (default) or *Peak*. Peak shows noise and digital carriers a few dB higher. Use the same detector when you compare traces.
-- **Auto RBW Points**, **Number of Averages**, and **Maximum Capture Time**: Settings for the automatic RBW and VBW modes and for the capture length. **Maximum Capture Time** can be set from 1 to 60 seconds (default: *10*). When a capture would take longer, the device refuses it.
+- **Auto RBW Points**, **Number of Averages**, and **Maximum Capture Time**: Settings for the automatic RBW and VBW modes and for the capture length. **Maximum Capture Time** can be set from 1 to 60 seconds (default: *10*). If a capture will take longer, the device refuses it.
 - **Default Frequency Span** and **Default Center Frequency**: The span and the device-side center frequency that the element uses at startup when no current value is available (default: *15885* Hz and *1550* MHz). The offset of the active input is added to the default center frequency. Changing these values does not change the current measurement.
 - **Estimated Capture Time**: The capture time that the device expects for the current settings. The connector adjusts its trace timeout to this value.
 - **Actual** and **Effective** values: The center frequency, span, RBW, VBW, and number of averages that the device confirmed.
@@ -138,7 +137,7 @@ This connector defines the following fixed DCF interfaces.
 
 ## Notes
 
-- This connector requires DataMiner 10.5.0 CU21 (10.5.0.0 - 17892), 10.6.0 CU9, 10.6.12, or later, with the matching DataMiner Cube version. Older versions do not show the automatic RBW and VBW values correctly in the Spectrum Analysis module.
+- This connector requires DataMiner **10.5.0 [CU21]/10.6.0 [CU9]/10.6.12** or higher, with the matching DataMiner Cube version. Older versions do not show the automatic RBW and VBW values correctly in the Spectrum Analysis module.
 - The connector name changed from "Calian Decimator D4" (range 1.0.0.x) to "Calian Multiport Decimator" (range 1.0.1.x), and then to "Calian Decimator" (range 1.1.0.x). DataMiner treats each name as a different connector: move existing elements to the new connector, update any configuration that refers to the old name, and check whether a license change is needed.
 - From range 1.1.0.x, **Default Frequency Span** and **Default Center Frequency** have new parameter IDs. Their saved values are not transferred: enter custom defaults again after the upgrade.
 - The connector uses the legacy socket API only. The HTTPS REST API and the secure socket API of the D4 are not used.
