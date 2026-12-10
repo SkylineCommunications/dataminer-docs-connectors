@@ -19,13 +19,7 @@ This connector monitors the device through **SNMP traps**. The TT1222 sends a tr
 
 This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
 
-SNMP CONNECTION:
-
 - **IP address/host**: The polling IP of the device.
-- **Device address**: Not required.
-
-SNMP Settings:
-
 - **IP port**: The IP port of the device, by default *161*.
 - **Get community string**: The community string used when reading values from the device (default: *public*).
 - **Set community string**: The community string used when setting values on the device (default: *private*).
@@ -35,8 +29,12 @@ SNMP Settings:
 The alarms of this connector are only raised or cleared when the device sends a trap. After creating the element, make sure the TT1222 sends its traps to the DataMiner Agent that hosts the element:
 
 1. Open the **General** page of the element.
+
 1. Check the **TrapServer** parameter, which shows the trap destination currently configured on the device.
-1. If it does not point to the DataMiner Agent, set it to the IP address of the DataMiner Agent. The connector writes the new address to the device over SNMP.
+
+1. If it does not point to the DataMiner Agent, set it to the IP address of the DataMiner Agent.
+
+   The connector will write the new address to the device over SNMP.
 
 Until a trap has been received, the element shows no alarms for the trap-driven conditions, even if the device is already in error.
 
@@ -48,7 +46,7 @@ The web interface is only accessible when the client machine has network access 
 
 ### General Page
 
-This page shows the **TrapServer** parameter, which is polled approximately once per minute. If it shows an address other than the DataMiner Agent, traps are being sent elsewhere and no alarms will be raised on the element.
+This page shows the **TrapServer** parameter, which is polled approximately once per minute. If it shows an address other than that of the DataMiner Agent, traps are being sent elsewhere and no alarms will be raised on the element.
 
 ### Trap-Driven Alarms
 

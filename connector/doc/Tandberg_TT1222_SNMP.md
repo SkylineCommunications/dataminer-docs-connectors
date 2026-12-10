@@ -13,11 +13,10 @@ This connector listens to the **SNMP traps** that the TT1222 sends when its rece
 
 ## Key Features
 
-- **Input lock supervision**: A trap-driven **No Input Lock** status flags a decoder that no longer locks onto its satellite or ASI input.
-- **Video and audio decoding status**: Separate **Video**, **Audio 1**, and **Audio 2** error states point directly to the affected output.
-- **Data path and BER monitoring**: **Data Error** and **BER Exceeded** states warn when the data channel fails or the bit error rate crosses the device threshold.
+- **Input lock supervision**: Receive an alert when a decoder no longer locks onto its satellite or ASI input.
+- **Video and audio decoding status**: Separate alerts identify video decoding problems and issues with each audio output.
+- **Data path and BER monitoring**: Receive alerts when the data channel fails or the bit error rate crosses the threshold configured for the device.
 - **Device-reported severity**: Each trap carries the severity assigned by the TT1222, which the connector maps to the DataMiner alarm level.
-- **Trap destination management**: Read and set the **TrapServer** IP address of the device, so that the unit can be pointed to the DataMiner Agent from the element itself.
 
 ## Use Cases
 
@@ -33,7 +32,7 @@ This connector listens to the **SNMP traps** that the TT1222 sends when its rece
 
 **Challenge**: When a channel has a picture or sound problem, it is not always clear whether the cause is a weak signal or a decoding fault.
 
-**Solution**: The connector shows **BER Exceeded** and **No Input Lock** separately from **Video**, **Audio 1**, **Audio 2**, and **Data** errors, so the reception and decoding stages can be told apart.
+**Solution**: By reporting loss of input lock and high bit error rates separately from video, audio, and data channel errors, the connector helps you distinguish reception problems from decoding or data path problems.
 
 **Benefit**: Faults are routed to the right team, RF or video, the first time.
 
