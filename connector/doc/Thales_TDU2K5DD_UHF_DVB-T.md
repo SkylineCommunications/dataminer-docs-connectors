@@ -53,7 +53,7 @@ The connector gives operators one place to follow the complete transmitter chain
 
 - **SNMP connectivity**: The transmitter must be reachable via SNMP from the DataMiner Agent.
 - **Trap destination**: To benefit from the trap-driven refresh of the status parameters, add the IP address of the DataMiner Agent to the managers of the transmitter (this can be done from the Supervision page of the element).
-- **Web interface access**: To use the web interface page, the client machine must have network access to the transmitter on its HTTP port.
+- **Web interface access**: To use the Web Interface page, the client machine must have network access to the transmitter on its HTTP port.
 
 > [!NOTE]
 > For detailed technical information, refer to the [technical documentation](xref:Connector_help_Thales_TDU2K5DD_UHF_DVB-T_Technical).

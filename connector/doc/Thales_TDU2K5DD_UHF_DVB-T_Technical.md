@@ -26,13 +26,15 @@ This connector uses a Simple Network Management Protocol (SNMP) connection and r
 
 ### Initialization
 
-When the element starts, the connector automatically fills in the **Web Interface** parameter with the polling IP of the SNMP connection and the **HTTP Port** with *80*. If the transmitter web server is reached via a different address or port than the SNMP agent, change these values on the **HTTP** subpage of the **Supervision** page.
+- When the element starts, the connector automatically fills in the **Web Interface** parameter with the polling IP of the SNMP connection and the **HTTP Port** with *80* if these are still empty. This way, the Web Interface page also works on replicated elements. If the client machine cannot reach the transmitter on that address, enter the correct address and port on the **HTTP** subpage of the **Supervision** page.
+
+- To receive traps, the IP address of the DataMiner Agent hosting the element must be configured as a manager on the transmitter (see [Supervision Page](#supervision-page)).
 
 ### Web Interface
 
 The web interface is only accessible when the client machine has network access to the product.
 
-The **Webinterface** page opens the address `http://<Web Interface>:<HTTP Port>`, built from the **Web Interface** and **HTTP Port** parameters on the HTTP subpage. If the page stays empty, check that these two parameters are correct and that the client machine, not the DataMiner Agent, can reach that address.
+The **Web Interface** page opens the address `http://<Web Interface>:<HTTP Port>`, built from the **Web Interface** and **HTTP Port** parameters on the HTTP subpage. If the page stays empty, check that these two parameters are correct and that the client machine, not the DataMiner Agent, can reach that address.
 
 ## How to Use
 
@@ -154,19 +156,16 @@ The page buttons on this page open the following subpages:
 
 - **Events**: The **Events** table lists the events the transmitter can report, with their OID. For each event, you can enable or disable the trap (**Trap Valid**) and the email to each of the three contact groups (**Group 1 Email**, **Group 2 Email**, and **Group 3 Email**). If you disable the trap of an event, DataMiner no longer receives it, and the corresponding parameter is only refreshed by polling.
 - **Profiles**: The **Profiles** table lists the user profiles of the transmitter, with their name, password, and Telnet and FTP access rights.
-- **HTTP**: Contains the **Web Interface** address and the **HTTP Port** used by the Webinterface page (see [Web Interface](#web-interface)).
+- **HTTP**: Contains the **Web Interface** address and the **HTTP Port** used by the Web Interface page (see [Web Interface](#web-interface)).
 
 The Managers, Contacts, Events, and Profiles tables are polled once an hour, so a change made on the device itself can take up to an hour to appear in the element.
 
-### Webinterface Page
+### Web Interface Page
 
 This page embeds the web interface of the transmitter, using the address configured on the HTTP subpage of the Supervision page. Use it for settings that are not available through SNMP.
 
 ### Trap Handling
 
-The transmitter sends a trap when one of the following changes: transmitter state, transmitter status, changeover occurrence, Exciter A fault, Exciter B fault, switch fault, VSWR amplifier fault, temperature fault, cooling fault, general supply fault, cooling changeover, power reduction, RF presence, and operator. When the connector receives such a trap, it immediately polls the corresponding Status or Functional parameter, independently of the polling mode. The traps themselves are not shown as alarms; the resulting parameter change is.
+The transmitter sends a trap when one of the following changes: transmitter state, transmitter status, changeover occurrence, Exciter A fault, Exciter B fault, switch fault, VSWR amplifier fault, temperature fault, cooling fault, general supply fault, cooling changeover, power reduction, RF presence, and operator.
 
-## Notes
-
-- To receive traps, the IP address of the DataMiner Agent hosting the element must be configured as a manager on the transmitter (see [Supervision Page](#supervision-page)).
-- The **Web Interface** address and the **HTTP Port** are filled in automatically when the element starts and they are still empty: the address with the polling IP of the element, and the port with *80*. This was added so that the Webinterface page also works on replicated elements. If the client machine cannot reach the transmitter on that address, enter the correct address and port on the HTTP subpage.
+When the connector receives such a trap, it immediately polls the corresponding Status or Functional parameter, independently of the polling mode. The resulting parameter change can trigger an alarm.
