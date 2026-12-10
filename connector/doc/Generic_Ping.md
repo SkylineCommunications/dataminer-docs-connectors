@@ -1,28 +1,37 @@
 ---
 uid: Connector_help_Generic_Ping
+description: "Monitor IP addresses and hostnames with the Generic Ping connector using ICMP or TCP, viewing ping and jitter statistics and tracing network routes."
 ---
 
 # Generic Ping
 
-The Generic Ping connector provides a virtual element for checking connectivity to configured IP addresses or hostnames. It sends ICMP or TCP pings, measures jitter, calculates availability statistics, and can trace the route to a destination.
-
 ## About
 
+The Generic Ping connector provides a virtual element for checking connectivity to configured IP addresses or hostnames. It sends ICMP or TCP pings, measures jitter, calculates availability statistics, and can trace the route to a destination.
+
 Use the **Ping** page to manage destinations and monitor ping results. The connector also provides a **Trace Route** page and element-level settings for ping defaults and pump diagnostics.
+
+## Key Features
+
+- **Flexible connectivity checks**: Monitor configured IP addresses or hostnames using ICMP or TCP probes with adjustable schedules and timeouts.
+- **Performance and availability insights**: Track response times, packet loss, jitter, and availability with daily, weekly, and monthly statistics.
+- **Network path diagnostics**: Trace the route to a destination, inspect hop status, and optionally measure round-trip times for intermediate hops.
+
+## Prerequisites
+
+This connector requires DataMiner 10.4.0/10.4.1 or higher.
 
 ## Configuration
 
 ### Connections
 
-#### Virtual connection
+#### Virtual Connection
 
 This connector uses a virtual connection and requires no connection input during element creation.
 
 ### Initialization
 
 The connector initializes default ping and jitter settings when the element starts. To change the defaults used for new Ping Table rows, open **Ping Configuration** from the **Ping** page and edit the **Ping Default Values** and **Jitter Default Values**.
-
-The connector requires DataMiner 10.4.0.0 or later.
 
 ## How to Use
 
@@ -40,7 +49,7 @@ Set **Destination Address** to an IP address or hostname and set **Admin Status*
 - **Timeout Time**, **Buffer Size**, and **TTL**: Configure the ping timeout, packet buffer size, and time to live.
 - **Jitter Admin Status**: Enable or disable jitter measurement independently of regular ping. Jitter probes use ICMP, regardless of the row's selected ping protocol.
 
-Each enabled row reports the latest ping result, minimum, maximum and average response times, success percentages, packet loss per cycle, and daily, weekly, and monthly availability. The **Ping Status** and **Jitter Status** columns indicate whether a cycle is running. Completed results are published on a subsequent pump run, which occurs every second.
+Each enabled row reports the latest ping result, minimum, maximum, and average response times, success percentages, packet loss per cycle, and daily, weekly, and monthly availability. The **Ping Status** and **Jitter Status** columns indicate whether a cycle is running. Completed results are published on a subsequent pump run, which occurs every second.
 
 ### Jitter
 
