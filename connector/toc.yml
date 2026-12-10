@@ -973,6 +973,9 @@
     topicUid: Connector_help_Ateme_Titan_File
   - name: Ateme Titan Live
     topicUid: Connector_help_Ateme_Titan_Live
+    items:
+    - name: Ateme Titan Live - Technical Documentation
+      topicUid: Connector_help_Ateme_Titan_Live_Technical
   - name: Ateme Titan Live - Service
     topicUid: Connector_help_Ateme_Titan_Live_-_Service
   - name: Ateme Titan Mux
