@@ -9,7 +9,7 @@ description: "Monitor Rohde Schwarz FSL3 spectrum analyzers in DataMiner with li
 
 The Rohde Schwarz FSL3 connector brings the R&S FSL3 spectrum analyzer into DataMiner. You can view live traces in the DataMiner Spectrum Analysis module, change the analyzer settings remotely, and monitor the health of the analyzer from one place.
 
-From version 2.0.0.1 onwards, the connector connects to the analyzer over the network through VISA. The older 1.1.0.x versions use a serial connection.
+From version 2.0.0.1 onward, the connector connects to the analyzer over the network through VISA. The older 1.1.0.x versions use a serial connection.
 
 ## Key Features
 
@@ -26,7 +26,7 @@ From version 2.0.0.1 onwards, the connector connects to the analyzer over the ne
 
 **Challenge**: Operators need to keep an eye on RF spectrum measurements without standing at the instrument front panel.
 
-**Solution**: Integrate the FSL3 into DataMiner to view live traces and the analyzer status in a central interface.
+**Solution**: Integrate the FSL3 into DataMiner to view live traces and the analyzer status on a central interface.
 
 **Benefit**: Continuous, remote spectrum monitoring alongside the rest of the monitored infrastructure.
 
@@ -46,14 +46,14 @@ From version 2.0.0.1 onwards, the connector connects to the analyzer over the ne
 
 **Benefit**: Fewer tuning mistakes, and spectrum presets that match the RF carrier plan.
 
-## Technical Reference
+## Prerequisites
 
-### Prerequisites
+From version 2.0.0.1 onward:
 
-From version 2.0.0.1 onwards:
-
-- DataMiner 10.4.0.0 - 14003 or higher.
+- Minimum DataMiner version: DataMiner 10.4.0/10.4.1. Recommended version: DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 or higher.
 - A VISA library (R&S VISA or NI-VISA) on every DataMiner Agent that hosts an element.
+
+## Technical Reference
 
 The connection is configured with parameters on the **General** page of the element.
 
