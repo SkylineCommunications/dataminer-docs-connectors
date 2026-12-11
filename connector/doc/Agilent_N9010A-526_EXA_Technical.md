@@ -11,17 +11,19 @@ The **Agilent N9010A-526 EXA** connector monitors and controls the Agilent (Keys
 
 The connector does not export DVE child elements.
 
-## Configuration
+## Prerequisites
 
-This connector requires DataMiner 10.4.0.0 - 14003 or higher.
+This connector requires DataMiner 10.4.0/10.4.1 or higher. However, DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 or higher is recommended, with the matching DataMiner Cube version. These versions contain several fixes in the Spectrum Analysis module for spectrum presets and shared mode. See [DataMiner Cube 10.6.12](https://aka.dataminer.services/Cube_10.6.12).
+
+A VISA library (e.g., Keysight IO Libraries, NI-VISA, or R&S VISA) must be installed on every DataMiner Agent that hosts an element using this connector. VISA is not included in the connector package. Without it, the connection fails.
+
+## Configuration
 
 ### Connections
 
 #### Virtual Connection
 
 This connector uses a virtual connection. You do not need to configure any connection settings when you create the element. The connector opens the connection to the analyzer itself, with the settings on the **General** page.
-
-A VISA library (e.g., Keysight IO Libraries, NI-VISA, or R&S VISA) must be installed on every DataMiner Agent that hosts an element of this connector. VISA is not included in the connector package. Without it, the connection fails.
 
 ### Initialization
 
@@ -47,7 +49,7 @@ The selected server (VXI-11, HiSLIP, or socket) must be enabled on the analyzer,
 
 To view traces and change the analyzer settings, open the element in the Spectrum Analysis module. The connector supports the standard spectrum analyzer features, such as spectrum presets, measurement points, and spectrum scripts. For more information, see [Working with spectrum analyzer elements](https://aka.dataminer.services/Working_with_spectrum_analyzer_elements).
 
-The measurement settings (frequencies, span, reference level, scale, attenuation, RBW, VBW, sweep time, and sweep points) are not shown on the **General** page. You change them in the Spectrum Analysis module.
+The measurement settings (frequencies, span, reference level, scale, attenuation, RBW, VBW, sweep time, and sweep points) are not shown on the **General** page. You can change them in the Spectrum Analysis module.
 
 The attenuation, RBW, VBW, and sweep time can be set to *Auto*. The Spectrum Analysis module then shows the value selected by the analyzer.
 
@@ -57,7 +59,7 @@ When the analyzer uses another power unit than dBm, the connector sets it to dBm
 
 The **General** page contains the connection settings and the device identity, as well as these parameters:
 
-- **Sweep Mode**: *Single* or *Continuous*. The connector keeps the analyzer in the sweep mode you set. If the sweep mode is changed on the analyzer itself, the connector restores it at the next poll.
+- **Sweep Mode**: *Single* or *Continuous*. The connector keeps the analyzer in the sweep mode you set. If the sweep mode is changed on the analyzer itself, the connector restores it the next time data are polled.
 - **Zero Span Start Sweep**: Sets the span to 0 and starts a zero span acquisition at the center frequency. A sweep that is still running is stopped first. If the frequency setting is rejected, the zero span acquisition does not start.
 - **Preset**: Resets the analyzer to its default settings and reads back all settings. You need to confirm this action.
 - **Installed Options**: The options reported by the analyzer, e.g., *503,507,513,526*.
@@ -77,14 +79,14 @@ When the analyzer measures the output of an LNB or downconverter, the analyzer w
 
 The conversion depends on the LO side:
 
-- **Low Side**: device frequency = RF - LO. For example, with an LO of 9750 MHz, an RF frequency of 10730 MHz is tuned to 980 MHz on the analyzer.
-- **High Side**: device frequency = LO - RF. The spectrum is inverted, so the connector swaps the start and stop frequency and reverses the trace. In zero span, only the center frequency is converted. For example, with an LO of 5150 MHz, an RF frequency of 3900 MHz is tuned to 1250 MHz on the analyzer.
+- **Low Side**: Device frequency = RF - LO. For example, with an LO of 9750 MHz, an RF frequency of 10730 MHz is tuned to 980 MHz on the analyzer.
+- **High Side**: Device frequency = LO - RF. The spectrum is inverted, so the connector swaps the start and stop frequency and reverses the trace. In zero span, only the center frequency is converted. For example, with an LO of 5150 MHz, an RF frequency of 3900 MHz is tuned to 1250 MHz on the analyzer.
 
 Only the center, start, and stop frequency are converted. The span, RBW, VBW, reference level, attenuation, and sweep settings are not converted. An **LO Offset** of 0 means no conversion.
 
 To configure the conversion:
 
-1. Make sure no measurement point, script, or display offset already converts the frequencies. Otherwise, the conversion is applied twice.
+1. To ensure that the conversion is applied only once, make sure no measurement point, script, or display offset already converts the frequencies.
 
 1. On the **General** page, set **LO Side** to the side of the downconverter LO: *Low Side* or *High Side*.
 
@@ -92,7 +94,7 @@ To configure the conversion:
 
    The connector will show the center, start, and stop frequency in RF. Nothing is sent to the analyzer when you change the LO settings.
 
-1. Save again any spectrum presets that contain L-band frequencies, so that they contain RF frequencies.
+1. Save any spectrum presets that contain L-band frequencies, so that they contain RF frequencies.
 
 A negative or out-of-range **LO Offset** is rejected and logged. The previous value is kept.
 
@@ -106,8 +108,8 @@ If one of these values is out of range, the whole frequency setting is rejected 
 
 With an LO, the valid RF range moves with the LO:
 
-- **Low Side**: from 10 Hz + LO up to 26.5 GHz + LO.
-- **High Side**: from LO - 26.5 GHz up to LO - 10 Hz.
+- **Low Side**: From 10 Hz + LO up to 26.5 GHz + LO.
+- **High Side**: From LO - 26.5 GHz up to LO - 10 Hz.
 
 The other settings follow the N9010A data sheet:
 
@@ -149,5 +151,4 @@ Version 1.2.1.1 starts a new range. Check the following before you upgrade an ex
 
 - **VXI-11** allows only one controller at a time. When another application also controls the analyzer, use **HiSLIP** or make sure only one controller is active.
 - The SCPI socket port is not documented in the vendor material. Port 5025 is the usual Keysight socket port. Set **Port** explicitly when the analyzer uses another port.
-- After an element restart, the center, start, and stop frequency can be empty until the next poll or until you apply new settings.
-- We recommend DataMiner 10.5.0 CU21, 10.6.0 CU9, 10.6.12, or later, with the matching DataMiner Cube version. These versions contain several fixes in the Spectrum Analysis module for spectrum presets and shared mode. See [DataMiner Cube 10.6.12](https://docs.dataminer.services/release-notes/Cube/Cube_Feature_Release_10.6/Cube_10.6.12.html), RN 46514, 46516, 46555, 46585, and 46668.
+- After an element restart, the center, start, and stop frequency can be empty until the next time data are polled or until you apply new settings.

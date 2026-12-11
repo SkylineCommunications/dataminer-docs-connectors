@@ -26,7 +26,7 @@ The connector connects to the analyzer over the network through VISA and covers 
 
 **Challenge**: Operators need to keep an eye on RF spectrum measurements without standing at the instrument front panel.
 
-**Solution**: Integrate the N9010A EXA into DataMiner to view live traces and the analyzer status in a central interface.
+**Solution**: Integrate the N9010A EXA into DataMiner to view live traces and the analyzer status on a central interface.
 
 **Benefit**: Continuous, remote spectrum monitoring alongside the rest of the monitored infrastructure.
 
@@ -46,12 +46,12 @@ The connector connects to the analyzer over the network through VISA and covers 
 
 **Benefit**: Fewer tuning mistakes, and spectrum presets that match the RF carrier plan.
 
-## Technical Reference
-
 ### Prerequisites
 
-- DataMiner 10.4.0.0 - 14003 or higher.
+- Minimum DataMiner version: DataMiner 10.4.0/10.4.1. Recommended version: DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 or higher.
 - A VISA library (e.g., Keysight IO Libraries, NI-VISA, or R&S VISA) on every DataMiner Agent that hosts an element.
+
+## Technical Reference
 
 The connection is configured with parameters on the **General** page of the element.
 

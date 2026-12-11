@@ -15,7 +15,9 @@ The connector does not export DVE child elements.
 
 ## Prerequisites
 
-This connector requires DataMiner 10.4.0/10.4.1 or higher. However, DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 or higher is recommended, with the matching DataMiner Cube version. These versions contain several fixes in the Spectrum Analysis module for spectrum presets and shared mode. See [DataMiner Cube 10.6.12](https://aka.dataminer.services/Cube_10.6.12).
+- This connector requires DataMiner 10.4.0/10.4.1 or higher. However, DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 or higher is recommended, with the matching DataMiner Cube version. These versions contain several fixes in the Spectrum Analysis module for spectrum presets and shared mode. See [DataMiner Cube 10.6.12](https://aka.dataminer.services/Cube_10.6.12).
+
+- A VISA library (R&S VISA or NI-VISA) must be installed on every DataMiner Agent that hosts an element using this connector. VISA is not included in the connector package. Without it, the connection fails. For a LAN/GPIB gateway, the VISA library must also be able to reach the gateway, e.g., with the Keysight IO Libraries.
 
 ## Configuration
 
@@ -24,8 +26,6 @@ This connector requires DataMiner 10.4.0/10.4.1 or higher. However, DataMiner 10
 #### Virtual Connection
 
 This connector uses a virtual connection. You do not need to configure any connection settings when you create the element. The connector opens the connection to the analyzer itself, with the settings on the **General** page.
-
-A VISA library (R&S VISA or NI-VISA) must be installed on every DataMiner Agent that hosts an element using this connector. VISA is not included in the connector package. Without it, the connection fails. For a LAN/GPIB gateway, the VISA library must also be able to reach the gateway, e.g., with the Keysight IO Libraries.
 
 ### Initialization
 

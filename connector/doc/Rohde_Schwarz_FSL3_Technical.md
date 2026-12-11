@@ -11,17 +11,22 @@ The **Rohde Schwarz FSL3** connector monitors and controls the R&S FSL3 spectrum
 
 The connector does not export DVE child elements.
 
-## Configuration
+> [!NOTE]
+> The information below applies to version 2.0.0.2 and higher. The 2.0.0.x versions connect to the analyzer through VISA and require DataMiner 10.4.0/10.4.1 or higher. The 1.1.0.x versions use a serial connection. To move an element from 1.1.0.x, see [Migrating from 1.1.0.x to 2.0.0.x](#migrating-from-110x-to-200x).
 
-The information below applies to version 2.0.0.2 and higher. The 2.0.0.x versions connect to the analyzer through VISA and require DataMiner 10.4.0/10.4.1 or higher. The 1.1.0.x versions use a serial connection. To move an element from 1.1.0.x, see [Migrating from 1.1.0.x to 2.0.0.x](#migrating-from-110x-to-200x).
+## Prerequisites
+
+- This connector requires DataMiner 10.4.0/10.4.1 or higher. However, DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 or higher is recommended, with the matching DataMiner Cube version. These versions contain several fixes in the Spectrum Analysis module for spectrum presets and shared mode. See [DataMiner Cube 10.6.12](https://aka.dataminer.services/Cube_10.6.12).
+
+- A VISA library (R&S VISA or NI-VISA) must be installed on every DataMiner Agent that hosts an element using this connector. VISA is not included in the connector package. Without it, the connection fails. For a LAN/GPIB gateway, the VISA library must also be able to reach the gateway, e.g., with the Keysight IO Libraries.
+
+## Configuration
 
 ### Connections
 
 #### Virtual Connection
 
 This connector uses a virtual connection. You do not need to configure any connection settings when you create the element. The connector opens the connection to the analyzer itself, with the settings on the **General** page.
-
-A VISA library (R&S VISA or NI-VISA) must be installed on every DataMiner Agent that hosts an element using this connector. VISA is not included in the connector package. Without it, the connection fails. For a LAN/GPIB gateway, the VISA library must also be able to reach the gateway, e.g., with the Keysight IO Libraries.
 
 ### Initialization
 
@@ -143,4 +148,3 @@ To migrate an element:
 - **Raw Socket** is not supported. After a timeout, for example during a long sweep, the analyzer can stop answering on its socket port until you press *LOCAL* on the front panel or restart the analyzer. VXI-11 recovers by itself. **HiSLIP** is not documented for the R&S FSL. Both options are only kept for compatibility with existing elements.
 - After an element restart, the center, start, and stop frequency can be empty until the next time data are polled or until you apply new settings.
 - The R&S FSL18 has its own connector, with the FSL18 limits.
-- DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 or higher is recommended, with the matching DataMiner Cube version. These versions contain several fixes in the Spectrum Analysis module for spectrum presets and shared mode. See [DataMiner Cube 10.6.12](https://aka.dataminer.services/Cube_10.6.12).
