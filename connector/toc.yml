@@ -973,6 +973,9 @@
     topicUid: Connector_help_Ateme_Titan_File
   - name: Ateme Titan Live
     topicUid: Connector_help_Ateme_Titan_Live
+    items:
+    - name: Ateme Titan Live - Technical Documentation
+      topicUid: Connector_help_Ateme_Titan_Live_Technical
   - name: Ateme Titan Live - Service
     topicUid: Connector_help_Ateme_Titan_Live_-_Service
   - name: Ateme Titan Mux
@@ -2010,6 +2013,13 @@
     topicUid: Connector_help_CA_Spectrum
   - name: CA Spectrum Device
     topicUid: Connector_help_CA_Spectrum_Device
+- name: Calian
+  items:
+  - name: Calian Decimator
+    topicUid: Connector_help_Calian_Decimator
+    items:
+      - name: Calian Decimator Technical
+        topicUid: Connector_help_Calian_Decimator_Technical
 - name: Calix
   items:
   - name: Calix AXOS
@@ -3397,6 +3407,8 @@
     items:
     - name: Enensys SmartGate S2/S2X Technical
       topicUid: Connector_help_Enensys_SmartGate_S2_S2X_Technical
+  - name: ENENSYS SmartGate T
+    topicUid: Connector_help_ENENSYS_SmartGate_T
   - name: Enensys Smartgate vT2
     topicUid: Connector_help_Enensys_Smartgate_vT2
   - name: Enensys T2-Mi Gen
@@ -3677,6 +3689,9 @@
     topicUid: Connector_help_Evertz_3067VIP-10G-HW
   - name: Evertz 3080IPX-128-25G
     topicUid: Connector_help_Evertz_3080IPX-128-25G
+    items:
+      - name: Evertz 3080IPX-128-25G Technical
+        topicUid: Connector_help_Evertz_3080IPX-128-25G_Technical
   - name: Evertz 3080IPX
     topicUid: Connector_help_Evertz_3080IPX
   - name: Evertz 3080ITXE-HW-P60-UDC
@@ -3703,6 +3718,9 @@
     topicUid: Connector_help_Evertz_5700ACO
   - name: Evertz 5700MSC
     topicUid: Connector_help_Evertz_5700MSC
+    items:
+      - name: Evertz 5700MSC Technical
+        topicUid: Connector_help_Evertz_5700MSC_Technical
   - name: Evertz 5700MSC - PTP Interface
     topicUid: Connector_help_Evertz_5700MSC_-_PTP_Interface
   - name: Evertz 570ACO-X19-10G
@@ -5634,6 +5652,13 @@
   items:
   - name: Innotech IG04
     topicUid: Connector_help_Innotech_IG04
+- name: Inrow
+  items:
+  - name: Inrow Fiberhome
+    topicUid: Connector_help_Inrow_Fiberhome
+    items:
+    - name: Inrow Fiberhome Technical
+      topicUid: Connector_help_Inrow_Fiberhome_Technical
 - name: Integral Systems
   items:
   - name: Integral Systems Monics
@@ -8498,6 +8523,11 @@
         topicUid: Connector_help_Rohde_Schwarz_FSC3_Technical
   - name: Rohde Schwarz FSH3
     topicUid: Connector_help_Rohde_Schwarz_FSH3
+  - name: Rohde Schwarz FSL18
+    topicUid: Connector_help_Rohde_Schwarz_FSL18
+    items:
+      - name: Rohde Schwarz FSL18 Technical
+        topicUid: Connector_help_Rohde_Schwarz_FSL18_Technical
   - name: Rohde Schwarz FSL3
     topicUid: Connector_help_Rohde_Schwarz_FSL3
     items:
@@ -8573,6 +8603,9 @@
     topicUid: Connector_help_Rohde_Schwarz_SX8000_DTT
   - name: Rohde Schwarz TCE900 (System 9000)
     topicUid: Connector_help_Rohde_Schwarz_TCE900_(System_9000)
+    items:
+    - name: Rohde Schwarz TCE900 (System 9000) Technical
+      topicUid: Connector_help_Rohde_Schwarz_TCE900_(System_9000)_Technical
   - name: Rohde Schwarz THR9 FM Dual Drive
     topicUid: Connector_help_Rohde_Schwarz_THR9_FM_Dual_Drive
   - name: Rohde Schwarz THR9 FM N+1
@@ -10240,6 +10273,11 @@
     topicUid: Connector_help_Tandberg_RX_6way
   - name: Tandberg SM6620
     topicUid: Connector_help_Tandberg_SM6620
+  - name: Tandberg TT1222 SNMP
+    topicUid: Connector_help_Tandberg_TT1222_SNMP
+    items:
+    - name: Tandberg TT1222 SNMP Technical
+      topicUid: Connector_help_Tandberg_TT1222_SNMP_Technical
   - name: Tandberg TT1260 SNMP
     topicUid: Connector_help_Tandberg_TT1260_SNMP
   - name: Tandberg TT4030 HTTP
@@ -10888,6 +10926,11 @@
     topicUid: Connector_help_Thales_TDU21K50_Exciter_A
   - name: Thales TDU21K50 Exciter B
     topicUid: Connector_help_Thales_TDU21K50_Exciter_B
+  - name: Thales TDU2K5DD UHF DVB-T
+    topicUid: Connector_help_Thales_TDU2K5DD_UHF_DVB-T
+    items:
+    - name: Thales TDU2K5DD UHF DVB-T Technical
+      topicUid: Connector_help_Thales_TDU2K5DD_UHF_DVB-T_Technical
   - name: Thales TNM-7122-D
     topicUid: Connector_help_Thales_TNM-7122-D
   - name: Thales TNM-7222-D Amethyst III
