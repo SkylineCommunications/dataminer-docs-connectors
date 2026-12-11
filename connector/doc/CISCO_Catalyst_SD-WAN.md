@@ -1,5 +1,6 @@
 ---
 uid: Connector_help_CISCO_Catalyst_SD-WAN
+description: Monitor CISCO Catalyst SD-WAN devices, sites, tunnels, alarms, and tenants with a DataMiner connector.
 ---
 
 # CISCO Catalyst SD-WAN
@@ -17,6 +18,8 @@ This connector connects to the solution using an HTTP connection and displays va
 - **Track your certificates and alarms**: Keep track of your system's certificates and reported alarms, including their critical dates and sources.
 
 - **Easy authentication**: Authenticate using a username and password, which will enable you to access and monitor your network solution.
+
+- **Monitor multiple tenants**: Discover tenants from a provider element and monitor them using separate tenant elements.
 
 ## Use Cases
 
