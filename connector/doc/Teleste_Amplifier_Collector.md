@@ -83,6 +83,9 @@ The following parameters can be set via **multiple set** in order to configure t
   - The primary key will always be offloaded as the first column.
   - Information template column names are not allowed.
 
+> [!NOTE]
+> From version 1.1.0.2 onwards, the Main Table offload also supports the **Return Path Gain Boost** and **Return Path Slope Boost** columns. These are included in the default **Config String Main Table** value for new elements. Existing elements keep their saved configuration, so to offload these columns you need to append `Return Path Gain Boost,Return Path Slope Boost` to **Config String Main Table** manually (unless it is set to *Disabled*).
+
 ## Usage
 
 ### Main Poll Table Page
