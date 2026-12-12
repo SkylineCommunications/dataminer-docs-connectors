@@ -4101,6 +4101,9 @@
     topicUid: Connector_help_Evertz_SC-1000 
   - name: Evertz Scorpion 18
     topicUid: Connector_help_Evertz_Scorpion_18
+    items:
+    - name: Evertz Scorpion 18 Technical
+      topicUid: Connector_help_Evertz_Scorpion_18_Technical
   - name: Evertz Scorpion 18 APP-IPG
     topicUid: Connector_help_Evertz_Scorpion_18_APP-IPG
     items:
