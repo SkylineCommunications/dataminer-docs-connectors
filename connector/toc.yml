@@ -8533,6 +8533,11 @@
     items:
       - name: Rohde Schwarz FSL3 Technical
         topicUid: Connector_help_Rohde_Schwarz_FSL3_Technical
+  - name: Rohde Schwarz FSP30
+    topicUid: Connector_help_Rohde_Schwarz_FSP30
+    items:
+      - name: Rohde Schwarz FSP30 Technical
+        topicUid: Connector_help_Rohde_Schwarz_FSP30_Technical
   - name: Rohde Schwarz FSV
     topicUid: Connector_help_Rohde_Schwarz_FSV
     items:
