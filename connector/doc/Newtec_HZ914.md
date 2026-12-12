@@ -1,5 +1,6 @@
 ---
 uid: Connector_help_Newtec_HZ914
+description: Monitor and configure the Newtec HZ914 DVB-S2 satellite demodulator with DataMiner, including signal quality, CRC errors, and alarms.
 ---
 
 # Newtec HZ914
@@ -8,13 +9,9 @@ The Newtec HZ914 is a DVB-S2 satellite demodulator with up to 4 ASI outputs, des
 
 ## About
 
-### Version Info
+### Compatibility
 
-| Range    | Key Features                                                                    | Based on | System Impact |
-|----------|---------------------------------------------------------------------------------|----------|---------------|
-| 1.0.0.x  | Initial version.                                                                | -        | -             |
-| 1.6.63.x | New firmware based on software version 6.63, software ID 6279.                  | -        | -             |
-| 1.1.0.x  | - Implemented Cassandra compliancy. <br>- Adapted to correct version numbering. | -        | -             |
+From connector version 1.1.0.6 onwards, DataMiner 10.4.0.0 (build 14003) or later is required. In this version, legacy JScript QActions were replaced with C# to prepare for DataMiner 10.7 and Windows Server 2025.
 
 ### Product Info
 
@@ -108,6 +105,8 @@ The following popup pages are available:
 This page contains DVB-S2 demodulation settings such as Input Selection, Outdoor Power Control, Receive Frequency, Interface and Symbol Rate, RX Spectrum Inversion, Coding And Modulation, Pilot Detection, FEC Frame Type, ISI and PLS.
 
 It also displays information and statistics related to Receive Level, Power Spectral Density, Es/No and Eb/No, CRC Errors, Carrier Frequency, Symbol Rate, FEC, Bandwidth and AGC.
+
+Enable real-time trending for **BB CRC Errors** to calculate **BB CRC Error/Hour**. If no valid historical sample is available, **BB CRC Error/Hour** displays *N/A*.
 
 ### Alarms
 
