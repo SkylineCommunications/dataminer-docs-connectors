@@ -4047,6 +4047,9 @@
     topicUid: Connector_help_Evertz_ev670-X30-HW_evIPG
   - name: Evertz ev670-X30-HW evVIP
     topicUid: Connector_help_Evertz_ev670-X30-HW_evVIP
+    items:
+    - name: Evertz ev670-X30-HW evVIP Technical
+      topicUid: Connector_help_Evertz_ev670-X30-HW_evVIP_Technical
   - name: Evertz ev670-X45-HW
     topicUid: Connector_help_Evertz_ev670-X45-HW
   - name: Evertz FC3000
