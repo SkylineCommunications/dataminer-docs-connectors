@@ -4435,6 +4435,11 @@
     topicUid: Connector_help_GatesAir_MSCx_DD_Dual_Drive_Controller
   - name: GatesAir MSCx Np1
     topicUid: Connector_help_GatesAir_MSCx_Np1
+  - name: GatesAir ULXT-4T2
+    topicUid: Connector_help_GatesAir_ULXT-4T2
+    items:
+    - name: GatesAir ULXT-4T2 Technical
+      topicUid: Connector_help_GatesAir_ULXT-4T2_Technical
 - name: Geist
   items:
   - name: Geist ATS
