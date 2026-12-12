@@ -8,11 +8,21 @@ on:
 jobs:
   upload_to_azure_after_master_commit: 
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - name: Fetch files from last merge
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
           
       - name: Get all changed markdown files
         id: changed-markdown-files
@@ -76,7 +86,7 @@ jobs:
           
       - name: Delete renamed files on azure and add new name to folders
         if: steps.changed-markdown-files.outputs.all_old_new_renamed_files_count > 0
-        uses: azure/CLI@v1
+        uses: azure/cli@v2
         with:
           inlineScript: |
             for file in ${{ steps.changed-markdown-files.outputs.all_old_new_renamed_files }}; do
@@ -86,55 +96,55 @@ jobs:
                 if [[ $original == *doc* ]]; then
                   stripped_file="$(basename "$original")"
                   cp $renamed update_docs/
-                  az storage blob delete -c 'docs' -n $stripped_file --connection-string  '${{ secrets.AZUREBLOBSTORAGECS }}'
+                  az storage blob delete -c 'docs' -n $stripped_file --account-name '${{ vars.AZURE_STORAGE_ACCOUNT }}' --auth-mode login
                 fi
                 if [[ $original == *images* ]] ; then
                   stripped_image="$(basename "$original")"
                   cp $renamed update_images/
-                  az storage blob delete -c 'images' -n $stripped_image --connection-string  '${{ secrets.AZUREBLOBSTORAGECS }}'
+                  az storage blob delete -c 'images' -n $stripped_image --account-name '${{ vars.AZURE_STORAGE_ACCOUNT }}' --auth-mode login
                 fi
               fi
             done
             
       - name: Delete removed files on azure
         if: steps.changed-markdown-files.outputs.any_deleted == 'true' || steps.changed-images.outputs.any_deleted == 'true'
-        uses: azure/CLI@v1
+        uses: azure/cli@v2
         with:
           inlineScript: |
             for file in ${{ steps.changed-markdown-files.outputs.deleted_files }}; do 
               stripped_file="$(basename "$file")"
-              az storage blob delete -c 'docs' -n $stripped_file --connection-string  '${{ secrets.AZUREBLOBSTORAGECS }}'
+              az storage blob delete -c 'docs' -n $stripped_file --account-name '${{ vars.AZURE_STORAGE_ACCOUNT }}' --auth-mode login
               echo "$file was deleted"
             done
             for image in ${{ steps.changed-images.outputs.deleted_files }}; do 
               stripped_image="$(basename "$image")"
-              az storage blob delete -c 'images' -n $stripped_image --connection-string  '${{ secrets.AZUREBLOBSTORAGECS }}'
+              az storage blob delete -c 'images' -n $stripped_image --account-name '${{ vars.AZURE_STORAGE_ACCOUNT }}' --auth-mode login
               echo "$image was deleted"
             done
       
       - name: Upload docs folder contents to Azure Storage Container
         if: steps.changed-markdown-files.outputs.any_changed == 'true'
-        uses: azure/CLI@v1
+        uses: azure/cli@v2
         with:
           inlineScript: |
             for file in update_docs/*; do
               blob_name="$(basename "$file")"
               sed -i -E 's|xref:Connector_help_([^)]*)\)|https://docs.dataminer.services/connector/doc/\1.html)|g' $file
               sed -i 's~\~/connector/images/~https://api.dataminer.services/api/public-catalog/v2-0/catalogs/images/~g' $file
-              az storage blob upload --file "$file" -c 'docs' -n "$blob_name" --connection-string '${{ secrets.AZUREBLOBSTORAGECS }}' --overwrite 'true'
-              az storage blob update -c 'docs' -n "$blob_name" --connection-string '${{ secrets.AZUREBLOBSTORAGECS }}' --content-type 'text/plain'
+              az storage blob upload --file "$file" -c 'docs' -n "$blob_name" --account-name '${{ vars.AZURE_STORAGE_ACCOUNT }}' --auth-mode login --overwrite 'true'
+              az storage blob update -c 'docs' -n "$blob_name" --account-name '${{ vars.AZURE_STORAGE_ACCOUNT }}' --auth-mode login --content-type 'text/plain'
               echo $blob_name uploaded
             done
             
       
       - name: Upload images folder contents to Azure Storage Container
         if: steps.changed-images.outputs.any_changed == 'true'
-        uses: azure/CLI@v1
+        uses: azure/cli@v2
         with:
           inlineScript: |
             for image in update_images/*; do
               blob_name="$(basename "$image")"
-              az storage blob upload --file "$image" -c 'images' -n "$blob_name" --connection-string '${{ secrets.AZUREBLOBSTORAGECS }}' --overwrite 'true'
+              az storage blob upload --file "$image" -c 'images' -n "$blob_name" --account-name '${{ vars.AZURE_STORAGE_ACCOUNT }}' --auth-mode login --overwrite 'true'
               echo $blob_name uploaded
             done
 
