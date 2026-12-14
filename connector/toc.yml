@@ -4400,6 +4400,8 @@
     topicUid: Connector_help_Gamatronic_UPS_GMaCi
 - name: GatesAir
   items:
+  - name: Selecting a connector for your GatesAir device
+    topicUid: GatesAir_connector_selection
   - name: GatesAir Fax FM Dual Drive IRT
     topicUid: Connector_help_GatesAir_Fax_FM_Dual_Drive_IRT
   - name: GatesAir Flexia M3FM-TX 1P1

@@ -4,6 +4,9 @@ uid: Connector_help_GatesAir_MSCx_1P1_Main_Alt_Controller
 
 # GatesAir MSCx 1P1 Main Alt Controller
 
+> [!WARNING]
+> Before deploying this connector, check the [GatesAir connector selection guide](xref:GatesAir_connector_selection) to select the best fit for your device and maximize compatibility.
+
 The GatesAir MSCx 1P1 Main Alt Controller is designed for seamless broadcast transmission control, with redundancy to ensure uninterrupted operation.
 
 ## About
