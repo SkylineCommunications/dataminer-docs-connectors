@@ -1,13 +1,13 @@
 ---
 uid: Connector_help_RME_Sensors_IP_TH_Sensor
-description: Monitor temperature and humidity from RME Sensors IP TH sensors over HTTP, including minimum and maximum readings and device information.
+description: "Monitor temperature and humidity from RME Sensors IP TH sensors over HTTP, including minimum and maximum readings and device information."
 ---
 
 # RME Sensors IP TH Sensor
 
 ## About
 
-The **RME Sensors IP TH Sensor** connector integrates RME Sensors IP-based temperature and humidity (TH) sensors into DataMiner. It polls the sensor over HTTP and makes the current climate readings and device information available in DataMiner, so that you can keep an eye on the environmental conditions in equipment rooms, racks, and other sensitive locations alongside the equipment itself.
+The **RME Sensors IP TH Sensor** connector integrates RME Sensors IP-based temperature and humidity (TH) sensors into DataMiner. It polls the sensors over HTTP and makes the current climate readings and device information available in DataMiner, so that you can keep an eye on the environmental conditions in equipment rooms, racks, and other sensitive locations alongside the equipment itself.
 
 ## Key Features
 
@@ -19,7 +19,7 @@ The **RME Sensors IP TH Sensor** connector integrates RME Sensors IP-based tempe
 
 ## Use Cases
 
-### Climate monitoring in equipment rooms
+### Climate Monitoring in Equipment Rooms
 
 **Challenge**: Overheating or excessive humidity in server rooms and racks leads to equipment failure, but the conditions are often only noticed once damage has been done.
 
@@ -31,7 +31,7 @@ The **RME Sensors IP TH Sensor** connector integrates RME Sensors IP-based tempe
 
 ### Prerequisites
 
-- DataMiner **10.3.0 (build 12752)** or higher.
+- DataMiner **10.3.0/10.3.1** or higher.
 - Network access from the DataMiner Agent to the sensor's HTTP(S) interface (default port *443*).
 
 ### Connections
