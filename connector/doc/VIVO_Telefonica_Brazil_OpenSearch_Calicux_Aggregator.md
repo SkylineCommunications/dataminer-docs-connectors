@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_VIVO_Telefonica_Brazil_OpenSearch_Calicux_Aggregator
-description: Use Calicux query results from OpenSearch to monitor playback, investigate errors, and assess channel and topology performance in DataMiner.
+description: "Use Calicux query results from OpenSearch to monitor playback, investigate errors, and assess channel and topology performance in DataMiner."
 ---
 
 # VIVO Telefonica Brazil OpenSearch Calicux Aggregator
@@ -36,8 +36,12 @@ The connector processes results sent by an upstream query application. It does n
 
 **Benefit**: Narrow the investigation to the groups that show the symptoms.
 
+## Prerequisites
+
+This connector requires Calicux data in OpenSearch and an upstream application that can send the expected query results to a DataMiner element through InterApp messaging.
+
+Minimum DataMiner version: **10.4.0/10.4.1**.
+
 ## Technical Reference
 
-You need Calicux data in OpenSearch and an upstream application that can send the expected query results to a DataMiner element through InterApp messaging.
-
-For setup, supported query names, and troubleshooting, see the [technical documentation](xref:Connector_help_VIVO_Telefonica_Brazil_OpenSearch_Calicux_Aggregator_Technical).
+For information about the setup, supported query names, and troubleshooting, refer to the [technical documentation](xref:Connector_help_VIVO_Telefonica_Brazil_OpenSearch_Calicux_Aggregator_Technical).
