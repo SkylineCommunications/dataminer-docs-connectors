@@ -142,8 +142,6 @@ Use the **Birth Certificate** configuration page to:
 
 Clearing a birth certificate does not remove the current Rx or Tx measurement. The next accepted Rx/Tx measurement becomes the new reference.
 
-## Operation and Monitoring
-
 ### General Page
 
 Use the following parameters to verify inventory provisioning:
