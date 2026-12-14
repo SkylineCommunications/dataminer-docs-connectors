@@ -1,54 +1,61 @@
 ---
 uid: Connector_help_Apache_Cassandra_Cluster_Monitor
+description: Monitor Apache Cassandra clusters, nodes, tables, repairs, performance, and system health through a configurable DataMiner virtual connection.
 ---
 
 # Apache Cassandra Cluster Monitor
 
-Apache Cassandra is a NoSQL database designed to provide scalability, reliability, and availability with linear performance scaling. Cassandra databases are designed as a distributed system, aimed to handle big data efficiently.
-
-This connector is designed to monitor a Cassandra cluster, providing useful information on nodes, roles, tables, repair history, and more.
-
 ## About
 
-### Version Info
+The Apache Cassandra Cluster Monitor connector collects operational information from an Apache Cassandra cluster and makes it available through a DataMiner element.
 
-| Range                | Key Features                                   | Based on     | System Impact     |
-|----------------------|------------------------------------------------|--------------|-------------------|
-| 1.0.0.x              | Initial version                                | -            | -                 |
-| 1.0.1.x              | System checks                                  | 1.0.0.2      | -                 |
-| 1.0.2.x [SLC Main]   | Context menu to launch the Cassandra Installer | 1.0.1.5      | -                 |
+It provides visibility into cluster nodes, roles, keyspaces, tables, repairs, system checks, virtual tables, and read and write latency.
 
-### Product Info
+## Key Features
 
-| Range     | Supported Firmware                                                                                |
-|-----------|---------------------------------------------------------------------------------------------------|
-| 1.0.0.x   | 3.11 4.0 (virtual tables: clients, disk_usage, max_partition_size, settings, tombstones_per_read) |
-| 1.0.1.x   | 3.11 4.0 (virtual tables: clients, disk_usage, max_partition_size, settings, tombstones_per_read) |
-| 1.0.2.x   | 3.11 4.x (virtual tables: clients, disk_usage, max_partition_size, settings, tombstones_per_read) |
+- **Cluster topology monitoring**: Displays cluster, data center, node, rack, and host information.
 
-### System Info
+- **Node operations**: Provides node status, disk usage, partition size, settings, and tombstone metrics.
 
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
-| 1.0.1.x   | No                  | Yes                     | -                     | -                       |
-| 1.0.2.x   | No                  | Yes                     | -                     | -                       |
+- **Repair and system checks**: Monitors repair history and evaluates configured Cassandra system checks.
 
-## Configuration
+- **Performance monitoring**: Tracks local and coordinator read, scan, and write latency.
 
-### Connections
+- **Secure connectivity**: Supports username and password authentication and optional TLS configuration.
 
-#### Virtual Connection
+## Use Cases
 
-This connector uses a virtual connection and does not require any input during element creation.
+### Monitor Cassandra cluster health
+
+**Challenge**: Operators need a consolidated view of node status and cluster activity.
+
+**Solution**: Use the nodes and cluster tables to identify node information, data center placement, and current health indicators.
+
+**Benefit**: Operational issues can be detected and investigated from a centralized DataMiner element.
+
+### Analyze storage and partition utilization
+
+**Challenge**: Storage conditions and partition growth can differ across nodes.
+
+**Solution**: Use the disk usage and partition size pages to compare storage-related metrics by node.
+
+**Benefit**: Capacity risks can be identified before they affect cluster operations.
+
+### Review repairs and system configuration
+
+**Challenge**: Repair results and Cassandra system settings can be difficult to correlate.
+
+**Solution**: Use repair history and system check information to review results and configuration-related findings.
+
+**Benefit**: Administrators can prioritize follow-up actions and maintain the cluster more effectively.
+
+## Technical Reference
+
+### Prerequisites
+
+- Network access from the DataMiner Agent to the Cassandra cluster.
+- Cassandra credentials with sufficient access to retrieve cluster data.
+- A DataMiner System that meets the connector minimum requirements recorded in the connector version history.
 
 > [!NOTE]
-> For the **1.0.0.x** range only: Make sure *ApacheCassandraCluster.dll* and *System.Threading.Tasks.Dataflow.dll* are present on the DMA in the folder *C:\Skyline DataMiner\Files*.
-
-### Initialization
-
-When the element has been created, configure the connection to the Cassandra cluster. To do so, on the **Connector Settings** page, specify the **IP**, **Port**, **User Name,** and **Password**.
-
-## How to Use
-
-When the connection on the **Connector Settings** page has been configured, information from the Cassandra cluster will be retrieved and displayed in the element.
+> For element creation and configuration details, refer to the [technical documentation](xref:Connector_help_Apache_Cassandra_Cluster_Monitor_Technical).
