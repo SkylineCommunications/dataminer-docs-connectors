@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_ELTI_TERX_Series_Technical
-description: "Learn how to use the ELTI TERX Series connector, including the SNMP connections to the changeover controller and the exciters, and the changeover, power supply, safety input, and RF pages."
+description: "Configure the ELTI TERX Series connector's SNMP connections and monitor changeover, power, safety, and exciter performance."
 ---
 
 # ELTI TERX Series
@@ -24,7 +24,7 @@ This connector uses a Simple Network Management Protocol (SNMP) connection to th
 - **Get community string**: The community string used when reading values from the device (default: *public*).
 - **Set community string**: The community string used when setting values on the device (default: *private*).
 
-#### SNMP Connection - Transmitter 1 and SNMP Connection - Transmitter 2
+#### SNMP Connections - Transmitter 1 and Transmitter 2
 
 These two SNMP connections point to the standalone TERX exciters and are used only for the **Forward Power**, **Reflected Power**, and **TX Frequency** parameters of exciter 1 and exciter 2 on the RF Power and Frequency page. They require the following input during element creation:
 
@@ -53,7 +53,7 @@ The **Contact Info** table lists the contacts configured on the device. The name
 
 ### Changeover Status Page
 
-This page shows the **Device Mode** of the changeover system (*Auto*, *Manual*, *Off*, *Standby*, *Standby Complete*, or *Standby Because of RF Switch*) and, for **Device 1** and **Device 2**, the RF information (*Dummy Load* or *Antenna*), the RF connection, the device state (*Off* or *On*), the device mode (*Manual* or *Auto*), whether the device is connected, the output power, and the communication status (*Communication Ok* or *Communication Error*).
+This page shows the **Device Mode** of the changeover system (*Auto*, *Manual*, *Off*, *Standby*, *Standby Complete*, or *Standby Because of RF Switch*). For **Device 1** and **Device 2**, it shows the RF information (*Dummy Load* or *Antenna*), the RF connection, the device state (*Off* or *On*), the device mode (*Manual* or *Auto*), whether the device is connected, the output power, and the communication status (*Communication Ok* or *Communication Error*).
 
 The **Reserved Device** section shows the same information for the reserved device, and **Reserved Device Select** indicates whether the reserved device is in standby (*Standby Device*) or is currently working as *Device 1* or *Device 2*.
 
@@ -95,4 +95,4 @@ This page shows, for each exciter, the **TX Output Power** as a percentage repor
 
 ### Web Interface Page
 
-This page embeds the web interface of the device, using the address in the **Web Interface** parameter on the General page.
+This page embeds the web interface of the device, using the address specified by the **Web Interface** parameter on the [General page](#general-page).

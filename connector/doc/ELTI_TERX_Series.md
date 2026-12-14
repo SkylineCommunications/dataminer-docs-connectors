@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_ELTI_TERX_Series
-description: "Monitor and control ELTI TERX digital TV transmitter changeover systems over SNMP, including device states, RF power, VSWR, power supplies, and safety inputs."
+description: "Monitor ELTI TERX transmitter changeover systems over SNMP, including device state, RF power, VSWR, power supplies, and safety inputs."
 ---
 
 # ELTI TERX Series
@@ -13,11 +13,11 @@ The connector polls the TERX system and shows, in one element, the mode, RF conn
 
 ## Key Features
 
-- **Supervise the changeover system**: Follow the device mode, the RF connection (antenna or dummy load), and the state, mode, connection, communication, and output power of transmitting devices 1 and 2 and the reserved device, and see whether the reserved device is in standby or has taken over the role of device 1 or device 2.
-- **Operate the changeover remotely**: Set the Auto/Manual and Remote/Local configuration, issue general and changeover standby and reset commands, change the RF switch position, and switch the transmitting and reserved devices on or off.
-- **Track RF performance per exciter**: Monitor the TX output power percentage of each exciter and, through the dedicated exciter connections, the forward power, reflected power, transmit frequency, and calculated VSWR.
-- **Watch power supplies, safety inputs, and cooling**: Detect low or high 5 V, 12 V, and 24 V supplies, external standby, missing system power supply, dummy load failure, AC power and UPS faults, and keep an eye on the power amplifier temperature, water temperature, pressure, and water pump status of liquid-cooled systems.
-- **Open the device web interface from the element**: The embedded Web Interface page uses an address that is automatically filled in from the polling IP on first startup and can be changed afterwards.
+- **Supervise the changeover system**: Monitor the system's operating status, including how its transmitters are operating and whether the reserved device is on standby or has taken over for one of them.
+- **Operate the changeover remotely**: Configure the system remotely and control the operation of its transmitters and reserved device.
+- **Track RF performance per exciter**: Monitor the performance of each exciter, including its output and transmission quality.
+- **Watch power supplies, safety inputs, and cooling**: Monitor the system's power, safety, and cooling status, and identify faults that may affect reliable operation.
+- **Integrated web interface**: Go to the web interface of the device directly from the DataMiner element.
 
 ## Use Cases
 
@@ -41,7 +41,7 @@ The connector polls the TERX system and shows, in one element, the mode, RF conn
 
 ### Prerequisites
 
-- **DataMiner version**: 10.3.0 (build 12752) or higher.
+- **DataMiner version**: 10.3.0/10.3.1 or higher.
 - **SNMP connectivity**: The TERX system (changeover controller) and each TERX exciter must be reachable via SNMP from the DataMiner Agent.
 - **Web interface access**: To use the **Web Interface** page, the client machine must have network access to the device.
 
