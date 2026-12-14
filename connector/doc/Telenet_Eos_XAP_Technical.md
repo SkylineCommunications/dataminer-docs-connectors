@@ -30,16 +30,20 @@ The **General** page lets you control remote keys and view or configure the HDMI
 - **Press Key**: Select a key to trigger the corresponding action on the set-top box.
 - **HDMI Resolution**: Displays the current HDMI output resolution and lets you set a new resolution.
 
-From connector version 1.0.0.2, the page also includes the following status parameters:
+Starting from connector version 1.0.0.2, the page also includes the following status parameters:
 
 - **Broker Status**: Shows whether the set-top box is connected to its broker. A disconnected or unavailable status triggers a warning by default.
 - **Power State**: Shows whether the set-top box is operational or in active standby. You can configure alarm levels in an alarm template. An unavailable state triggers a warning by default.
 - **Auto Standby Timer**: Shows the auto standby timer in seconds.
 - **Refresh Status**: Requests an update of the broker status, power state, and auto standby timer.
 
-The status values are also refreshed every 12 hours. If the HTTP status is unsuccessful, the data is invalid, or the status is unrecognized, the corresponding value is shown as *N/A*.
+The status values are also refreshed every 12 hours. If the HTTP request fails, the data is invalid, or the status is unrecognized, the corresponding value is shown as *N/A*.
 
 ### Settings
 
 - **Set-Top Box ID**: Identifies the EOS XAP set-top box.
-- **Video Stream URL**: Specifies the URL for the set-top box's video stream. This parameter supports reading and writing.
+- **Video Stream URL**: Allows you to check and specify the URL for the video stream of the set-top box.
+
+## Notes
+
+Supported firmware: 5.3.5
