@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_SYes_SILM5-03_DAB_TX-PCM_VHF_Transmitter
-description: Monitor and control the SYes SILM5-03 DAB VHF transmitter over SNMPv3 - RF power, exciters, amplifiers, inputs, switching, and alarms.
+description: "Monitor and control the SYes SILM5-03 DAB VHF transmitter over SNMPv3, including RF power, exciters, amplifiers, inputs, switching, and alarms."
 ---
 
 # SYes SILM5-03 DAB TX-PCM VHF Transmitter
@@ -15,7 +15,7 @@ The **SYes SILM5-03** is a VHF transmitter for Digital Audio Broadcasting (DAB).
 
 - **Dual exciter oversight**: Monitor both exciters simultaneously, including status, output power, temperature, fan health, time reference source, and firmware bank state, so redundancy readiness is visible at all times.
 
-- **Amplifier module monitoring**: Follow working state, RF status, forward power, total current, temperature, and PSU, fan, reflected-power, and temperature conditions for each amplifier module.
+- **Amplifier module monitoring**: Monitor each amplifier module's working state, RF status, forward power, total current, temperature, and PSU, fan, and reflected-power conditions.
 
 - **Exciter switching and input management control**: Configure switch mode, switch policy, delay timers, and the preferential exciter, set the input management switch mode and maximum PPS difference, and monitor input selection, hitless switching, and reference lock status.
 
@@ -43,7 +43,7 @@ The **SYes SILM5-03** is a VHF transmitter for Digital Audio Broadcasting (DAB).
 
 **Challenge**: A DAB transmitter depends on a valid input stream and a stable time reference; loss of the external reference, 10 MHz lock, or an input interface fault leads to degraded or interrupted transmission.
 
-**Solution**: The connector monitors input physical interface status, the input module, external and 10 MHz reference state, PPS difference, and the input on air, and allows the **Input Management Switch Mode** and maximum PPS difference to be configured.
+**Solution**: The connector monitors input physical interface status, the input module, external and 10 MHz reference state, PPS difference, and the input on air, and allows you to configure the input management switch mode and maximum PPS difference.
 
 **Benefit**: Input problems are detected and corrected before they propagate to the RF output.
 
@@ -53,7 +53,7 @@ The **SYes SILM5-03** is a VHF transmitter for Digital Audio Broadcasting (DAB).
 
 - **SNMPv3 network access** is required between the DataMiner Agent and the SYes SILM5-03 transmitter (default port *161*).
 
-- **DataMiner version 10.4.0.0 - 14003** or higher is required.
+- DataMiner version **10.4.0/10.4.1** or higher is required.
 
 > [!NOTE]
 > For detailed technical information, refer to our [technical documentation](xref:Connector_help_SYes_SILM5-03_DAB_TX-PCM_VHF_Transmitter_Technical).

@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_SYes_SILM5-03_DAB_TX-PCM_VHF_Transmitter_Technical
-description: Configuration and usage of the SYes SILM5-03 DAB TX-PCM VHF Transmitter connector - SNMPv3 connection, pages, polling, and web interface.
+description: "Learn how to configure and use the SYes SILM5-03 DAB TX-PCM VHF Transmitter connector, including SNMPv3 setup, page details, polling, and web interface access."
 ---
 
 # SYes SILM5-03 DAB TX-PCM VHF Transmitter
@@ -35,7 +35,9 @@ On element startup, the connector populates the **Web Interface** parameter on t
 
 ### General Page
 
-This page displays the system identification of the transmitter (**System Name**, **System Contact**, **System Location**, **System Object ID**, **System Description**) and the **System Uptime**. The **System Name**, **System Contact**, and **System Location** parameters can be set from this page.
+This page displays the **System Uptime** as well as the system identification of the transmitter: **System Name**, **System Contact**, **System Location**, **System Object ID**, **System Description**.
+
+You can also set the **System Name**, **System Contact**, and **System Location** parameters from this page.
 
 ### Exciter Page
 
@@ -47,9 +49,9 @@ The **Amplifier Number** parameter shows the number of amplifier modules install
 
 ### Power Management Page
 
-This page shows the **Nominal Power** and the antenna and dummy-load forward and reflected power in mW, dBm, and percentage of nominal power. **Nominal Power** can be set from this page. **Power Derating** is calculated by the connector from the **Nominal Power** and the antenna **Forward Power dBm**.
+This page allows you to view and set the **Nominal Power**. You can also view the antenna and dummy-load forward and reflected power in mW, dBm, and percentage of nominal power. **Power Derating** is calculated by the connector from the **Nominal Power** and the antenna **Forward Power dBm**.
 
-Under **Power Thresholds**, the **Low Power Warning Threshold**, **Low Power Alarm Threshold**, **Reflected Power Warning Threshold**, and **Reflected Power Alarm Threshold** configured on the transmitter are displayed (read-only).
+Under **Power Thresholds**, you can see the **Low Power Warning Threshold**, **Low Power Alarm Threshold**, **Reflected Power Warning Threshold**, and **Reflected Power Alarm Threshold** configured on the transmitter.
 
 ### Switch Page
 
