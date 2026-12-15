@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_Evertz_Scorpion_18
-description: Monitor Evertz Scorpion 18 chassis health, optical signals, route status, and device faults to support reliable media transport.
+description: "Monitor Evertz Scorpion 18 chassis health, optical signals, route status, and device faults to support reliable media transport."
 ---
 
 # Evertz Scorpion 18
@@ -13,13 +13,13 @@ The **Evertz Scorpion 18** connector helps you keep this platform ready for prod
 
 ## Key Features
 
-- **Chassis Health at a Glance**: Check power supplies, fans, module status, and module temperatures to identify hardware issues that could affect media transport.
+- **Chassis health at a glance**: Check power supplies, fans, module status, and module temperatures to identify hardware issues that could affect media transport.
 
-- **Optical Signal Visibility**: Inspect optical power, input signal presence, and video presence and rate on supported channels to narrow down missing or weak signals.
+- **Optical signal visibility**: Inspect optical power, input signal presence, and video presence and rate on supported channels to narrow down missing or weak signals.
 
-- **Route Management and Verification**: Review input and output availability, change an output's source, and check the reported route state to confirm the connection inside the chassis.
+- **Route management and verification**: Review input and output availability, change an output's source, and check the reported route state to confirm the connection inside the chassis.
 
-- **Component-Level Fault Tracking**: View frame, module, and optical transceiver faults alongside recent device notifications to identify the affected component and follow fault and recovery events.
+- **Component-level fault tracking**: View frame, module, and optical transceiver faults alongside recent device notifications to identify the affected component and follow fault and recovery events.
 
 ## Use Cases
 
@@ -47,7 +47,7 @@ The **Evertz Scorpion 18** connector helps you keep this platform ready for prod
 
 - **Network access and SNMP credentials** are required for monitoring. Write access is needed only when you use the connector's configuration controls.
 
-- **DataMiner 10.4.0.0 (build 14003) or later** is required for connector version 1.0.0.3.
+- DataMiner **10.4.0/10.4.1** or higher (from version 1.0.3 of the connector onward).
 
 > [!NOTE]
 > For connection settings, redundant polling, and guidance on the monitoring pages, refer to the [technical documentation](xref:Connector_help_Evertz_Scorpion_18_Technical).
