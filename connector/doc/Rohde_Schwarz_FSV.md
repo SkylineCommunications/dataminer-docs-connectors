@@ -26,7 +26,7 @@ The connector communicates over the network through VISA. It selects the frequen
 
 **Challenge**: Operators need to keep an eye on RF spectrum measurements without standing at the instrument front panel.
 
-**Solution**: Integrate the FSV into DataMiner to view live trace data and instrument status in a central interface.
+**Solution**: Integrate the FSV into DataMiner to view live trace data and instrument status on a central interface.
 
 **Benefit**: Enables continuous, remote spectrum monitoring alongside the rest of the monitored infrastructure.
 
@@ -46,15 +46,17 @@ The connector communicates over the network through VISA. It selects the frequen
 
 **Benefit**: Fewer manual conversion errors and spectrum presets that match the RF carrier plan.
 
-## Technical Reference
-
 ### Prerequisites
 
-- DataMiner 10.4.0.0 - 14003 or higher.
+- DataMiner 10.4.0/10.4.1 or higher.
 - A compatible VISA runtime, such as NI-VISA or R&S VISA, on every DataMiner Agent that hosts an element.
 - Network access from the DataMiner Agent to the analyzer.
 
-Configure the connection on the **General** page. Raw Socket is the default; select VXI-11 or HiSLIP if required by the analyzer. The vendor reference covers firmware 3.30 and higher; this is not a verified compatibility range for every FSV or FSVA model.
+## Technical Reference
+
+Configure the connection on the **General** page. Raw Socket is the default; select VXI-11 or HiSLIP if required by the analyzer.
+
+The vendor reference covers firmware 3.30 and higher; this is not a verified compatibility range for every FSV or FSVA model.
 
 > [!NOTE]
 > For detailed configuration and usage instructions, refer to the [technical documentation](xref:Connector_help_Rohde_Schwarz_FSV_Technical).

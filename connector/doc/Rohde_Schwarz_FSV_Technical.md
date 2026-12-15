@@ -11,9 +11,12 @@ The **Rohde Schwarz FSV** connector monitors and controls R&S FSV signal and spe
 
 The connector does not use SNMP or export DVE child elements. The instructions below describe version 2.0.0.2.
 
-## Configuration
+## Prerequisites
 
-This connector requires DataMiner 10.4.0.0 - 14003 or higher. Install a compatible VISA runtime, such as NI-VISA or R&S VISA, on every DataMiner Agent that hosts an element. VISA is not included in the connector package.
+- This connector requires DataMiner 10.4.0/10.4.1 or higher.
+- Install a compatible VISA runtime, such as NI-VISA or R&S VISA, on every DataMiner Agent that hosts an element. VISA is not included in the connector package.
+
+## Configuration
 
 ### Connections
 
@@ -47,7 +50,7 @@ Attenuation, RBW, VBW, and sweep time support *Auto*. The connector reads back t
 
 ### General Page
 
-- **Sweep Mode**: Select *Single* or *Continuous*. The connector retains the desired sweep-mode policy; a front-panel change can be restored at the next information poll.
+- **Sweep Mode**: Select *Single* or *Continuous*. The connector retains the desired sweep-mode policy; a front-panel change can be restored the next time information is polled.
 - **Zero Span Start Sweep**: Stop a pending spectrum acquisition, set span to zero, and acquire a time-domain trace at the center frequency. The connector rejects a second start while a zero span trace is being collected. A rejected frequency set prevents the acquisition from starting.
 - **Preset**: Reset the device settings and read them back.
 - **Detector**: Select *Auto*, *Auto Peak*, *Positive Peak*, *Negative Peak*, *Sample*, *RMS*, *Average*, or *Quasipeak*. Quasipeak requires the relevant device option. The connector changes the detector only when you request it.
@@ -55,14 +58,14 @@ Attenuation, RBW, VBW, and sweep time support *Auto*. The connector reads back t
 - **Last Rejected Setting**: Show the last rejected setting, with a timestamp and reason. A later successful setting does not clear this message.
 - **Debug**: Enable the diagnostics page temporarily.
 
-The connection check runs every 10 seconds, and the information poll runs every 5 minutes. Failed background connection attempts use a retry back-off up to 60 seconds. A connection-setting change retries immediately.
+The connection check runs every 10 seconds, and the information poll runs every 5 minutes. After a failed background connection attempt, the connector waits before retrying, with a delay of up to 60 seconds. A connection setting change retries immediately.
 
 ### Working with RF Frequencies
 
 The analyzer measures the output of a downconverter in L-band or IF. With an LO configured, the Spectrum Analysis module shows RF frequencies instead:
 
-- **Low Side**: device frequency = RF - LO. For example, LO 9750 MHz and RF 10730 MHz tune the analyzer to 980 MHz.
-- **High Side**: device frequency = LO - RF. For example, LO 5150 MHz and RF 3900 MHz tune the analyzer to 1250 MHz. Start and stop are swapped, and the trace is reversed so RF increases from left to right.
+- **Low Side**: Device frequency = RF - LO. For example, LO 9750 MHz and RF 10730 MHz tune the analyzer to 980 MHz.
+- **High Side**: Device frequency = LO - RF. For example, LO 5150 MHz and RF 3900 MHz tune the analyzer to 1250 MHz. Start and stop are swapped, and the trace is reversed so RF increases from left to right.
 
 In zero span, the center is translated without reversing the time-domain trace. Span, bandwidths, attenuation, levels, sweep time, and sweep points are never translated. An LO Offset of 0 disables translation.
 
@@ -93,7 +96,7 @@ Frequency limits are selected from the model reported by `*IDN?`:
 
 FSVA models use the corresponding FSV limits. An unknown model uses the FSV30 limit; an identified but unsupported model is logged. This fallback does not establish support for another instrument.
 
-The connector translates and validates center, start, and stop before sending any frequency commands. When center and span are written together without start/stop, or when entering zero span, it also checks the span edges against 0 Hz to the model maximum. If validation fails, no frequency setting is sent; other settings can still be applied.
+The connector translates and validates center, start, and stop before sending any frequency commands. When center and span are written together without start/stop, or when a zero span is entered, it also checks the span edges against 0 Hz to the model maximum. If validation fails, no frequency setting is sent; other settings can still be applied.
 
 These are DC-coupled frequency limits. The connector does not detect input coupling. After a preset, the instrument can be AC coupled, with a higher minimum frequency.
 
@@ -114,17 +117,17 @@ Enable **Debug** on the **General** page when investigating a communication issu
 
 The page provides connection and acquisition state, recent command headers and timings, a local TCP connection snapshot, and a restricted read-only query console. It does not provide an unrestricted SCPI terminal.
 
-Use **Raw Command** only while connected and no acquisition is pending. For example, send `*IDN?`, `*OPT?`, or `:FREQ:CENT?` and inspect **Raw Reply**. Frequency replies are device values, not translated RF values. Replies are limited to 256 characters, and the identity reply omits the serial field. Unsupported commands are rejected without being sent.
+Use **Raw Command** only while connected and if no acquisition is pending. For example, send `*IDN?`, `*OPT?`, or `:FREQ:CENT?` and inspect **Raw Reply**. Frequency replies are device values, not translated RF values. Replies are limited to 256 characters, and the identity reply omits the serial field. Unsupported commands are rejected without being sent.
 
-**Refresh TCP Connections** inspects connections on the hosting DataMiner Agent only. It cannot show controllers running on other computers. Disable Debug after collecting evidence.
+**Refresh TCP Connections** inspects connections on the hosting DataMiner Agent only. It cannot show controllers running on other computers. Disable **Debug** after collecting evidence.
 
 ### Upgrading from Version 2.0.0.x
 
 Version 2.0.0.2 retains the Raw Socket default and the 5025 port fallback. Explicitly configured connection types and ports are unchanged.
 
-1. Check spectrum presets and scripts against the documented model and setting limits.
+To upgrade, check spectrum presets and scripts against the documented model and setting limits.
 
-   Values previously passed to the device can now be rejected by the connector. When an LO is configured, frequency inputs must be RF values.
+Keep in mind that values that were previously passed to the device can now be rejected by the connector. When an LO is configured, frequency inputs must be RF values.
 
 ### Migrating Serial Elements
 
