@@ -75,6 +75,8 @@ The **Performance Monitoring** page provides insights from two key tables: **Use
 
 - The **Products Performance** table focuses on throughput metrics, also retrieved with a delay.
 
+- API requests for the tables will not be sent unless their corresponding inventory (**Site Connectivity Product** or **User Terminals**) tables are populated.
+
 All performance parameters support trending, enabling continuous tracking and historical analysis of metric values over time.
 
 ### Usage Consumption
@@ -88,3 +90,7 @@ Each usage record is linked to a **Product ID**, which allows further associatio
 The **Polling Settings** page displays the **Polling Manager** table, which lists all API calls used to retrieve data from the OneWeb API. For each API call, you can enable/disable the call, configure the polling interval, view the current status and timestamp of the last poll, and manually trigger the API call using the **Poll** column.
 
 This configuration ensures flexible and controlled data retrieval from the external API.
+
+### API pacing
+
+Each element sends one request at a time per API family: Party Management, Site Management, Resource Inventory, and Product Inventory. Scheduled polls, manual polls, and pagination requests share the same limit, with roughly one second between the end of one request and the start of the next. If OneWeb returns HTTP 429 (Too Many Requests), the poll fails without an automatic retry and previously published data is retained.
