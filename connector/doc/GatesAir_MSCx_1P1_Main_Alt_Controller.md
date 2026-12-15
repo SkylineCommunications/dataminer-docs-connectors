@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_GatesAir_MSCx_1P1_Main_Alt_Controller
-description: Monitor and control the GatesAir MSCx 1P1 Main Alt Controller in DataMiner, including 1+1 transmitter switchover, RF telemetry, power supplies, and traps.
+description: "Monitor and control the GatesAir MSCx 1P1 Main Alt Controller in DataMiner, including 1+1 transmitter switchover, RF telemetry, power supplies, and traps."
 ---
 
 # GatesAir MSCx 1P1 Main Alt Controller
@@ -40,11 +40,11 @@ This connector enables real-time monitoring and control of controller switchover
 
 ### Device Identification
 
-- **Displayed model name** (upper-right corner of the device web interface): **Maxiva MSCx Main Alt**
-- **Verified observed model numbers**: **UAXTE-2**, **VAXTE-6 M-A**
+- **Displayed model name** (upper-right corner of the device web interface): Maxiva MSCx Main Alt
+- **Verified observed model numbers**: UAXTE-2, VAXTE-6 M-A
 
 ### Prerequisites
 
 - **SNMPv2 access** to the controller (default port *161*, default get community string *public*, default set community string *private*).
 - **SNMP trap forwarding** configured on the device pointing to the DataMiner Agent IP address to receive real-time event traps (`1.3.6.1.4.1.43768.3.1.4.1.3.2.*`).
-- **Network access** from the client machine to the controller IP address to use the embedded **Web Interface** page (`http://[Polling Ip]/`).
+- **Network access** from the client machine to the controller IP address to use the embedded **Web Interface** page (`http://[Polling IP]/`).

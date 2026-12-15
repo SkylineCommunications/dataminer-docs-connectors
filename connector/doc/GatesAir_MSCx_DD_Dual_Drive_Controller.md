@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_GatesAir_MSCx_DD_Dual_Drive_Controller
-description: Monitor and control the GatesAir MSCx DD Dual Drive Controller in DataMiner, including dual-drive switching, RF telemetry, ATSC modulation, and SNMP traps.
+description: "Monitor and control the GatesAir MSCx DD Dual Drive Controller in DataMiner, including dual-drive switching, RF telemetry, ATSC modulation, and SNMP traps."
 ---
 
 # GatesAir MSCx DD Dual Drive Controller
@@ -40,8 +40,8 @@ This connector enables real-time monitoring and control of exciter/IPA switchove
 
 ### Device Identification
 
-- **Displayed model name** (upper-right corner of the device web interface): **Maxiva MSCx DualDrive**
-- **Verified observed model numbers**: **VAXTE-6**, **VAXTE-8R37**
+- **Displayed model name** (upper-right corner of the device web interface): Maxiva MSCx DualDrive
+- **Verified observed model numbers**: VAXTE-6, VAXTE-8R37
 
 > [!NOTE]
 > On some dual-drive installations, the device's **Model Number** parameter may be blank or reflect an associated transmitter model; only **VAXTE-6** and **VAXTE-8R37** are verified observed model numbers for this controller.
@@ -50,4 +50,4 @@ This connector enables real-time monitoring and control of exciter/IPA switchove
 
 - **SNMP access** to the controller (default port *161*, default get community string *public*, default set community string *private*).
 - **SNMP trap forwarding** configured on the device pointing to the DataMiner Agent IP address to receive real-time event traps.
-- **Network access** from the client machine to the controller IP address to use the embedded **Web Interface** page (`http://[Polling Ip]/`).
+- **Network access** from the client machine to the controller IP address to use the embedded **Web Interface** page (`http://[Polling IP]/`).
