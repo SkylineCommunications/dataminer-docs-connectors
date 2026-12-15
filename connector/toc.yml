@@ -3541,6 +3541,9 @@
     topicUid: Connector_help_ETL_M0808D2UFL-B7
   - name: ETL Systems 21147
     topicUid: Connector_help_ETL_Systems_21147
+    items:
+    - name: ETL Systems 21147 Technical
+      topicUid: Connector_help_ETL_Systems_21147_Technical
   - name: ETL Systems 22302
     topicUid: Connector_help_ETL_Systems_22302
   - name: ETL Systems 22315
@@ -3614,6 +3617,9 @@
     topicUid: Connector_help_ETL_Systems_NGM-11
   - name: ETL Systems NGM-21
     topicUid: Connector_help_ETL_Systems_NGM-21
+    items:
+    - name: ETL Systems NGM-21 Technical
+      topicUid: Connector_help_ETL_Systems_NGM-21_Technical
   - name: ETL Systems NGM-30
     topicUid: Connector_help_ETL_Systems_NGM-30
   - name: ETL Systems NGMC-21

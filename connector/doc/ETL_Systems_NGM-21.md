@@ -1,79 +1,63 @@
 ---
 uid: Connector_help_ETL_Systems_NGM-21
+description: "Monitor and control the ETL Systems NGM-21 RF matrix in DataMiner, with crosspoint routing, labels, output locks, and chassis and card health."
 ---
 
 # ETL Systems NGM-21
 
-This connector displays information related to the **ETL Systems NGM-21** device.
-
-This connector uses two interfaces to communicate with the NGM-21 device. The SNMP interface is used to retrieve information regarding the chassis temperature and the status of the fans, and the serial interface is used to execute the remaining commands.
-
 ## About
 
-### Version Info
+This connector is used to monitor and control the ETL Systems NGM-21, a modular RF routing matrix that supports up to 256 inputs and 256 outputs. It allows you to route inputs to outputs, to label and lock ports, and to monitor the health of the chassis, power supplies, and input and output cards.
 
-| Range              | Key Features                                                                 | Based on | System Impact |
-|--------------------|------------------------------------------------------------------------------|----------|---------------|
-| 1.0.0.x            | Initial version.                                                             | -        | -             |
-| 1.0.1.x [SLC Main] | Labels and locks are retrieved via serial communication instead of via SNMP. | 1.0.0.8  | None. The major change was required because unused table columns have been removed from the Output Settings table. |
+## Key Features
 
-### Product Info
+- **Matrix routing**: Route any input to any output from an interactive matrix or directly in a table, and undo the previous change on the device if needed.
+- **Port labeling**: Assign labels to the inputs and outputs, which are synchronized with the device.
+- **Output locking**: Lock outputs on the device so that no routing request from the matrix, the tables, or an Automation script can change them by mistake.
+- **Hardware health monitoring**: Track the status of the power supplies, fans, temperatures, communication links, and every input and output card, with built-in alarm monitoring.
+- **Dual CPU support**: Configure the IP address of both controller CPUs and switch the polling to the CPU that is in use.
+- **Confirmed routing for automation**: Other DataMiner applications can send a route request to the connector and receive a reply that indicates whether the device has confirmed the requested route.
 
-| Range   | Supported Firmware |
-|---------|--------------------|
-| 1.0.0.x | -                  |
-| 1.0.1.x | -                  |
+## Use Cases
 
-### System Info
+### Centralized RF Routing
 
-| Range   | DCF Integration | Cassandra Compliant | Linked Components | Exported Components |
-|---------|-----------------|---------------------|-------------------|---------------------|
-| 1.0.0.x | No              | Yes                 | -                 | -                   |
-| 1.0.1.x | No              | Yes                 | -                 | -                   |
+**Challenge**: Operators need to switch RF feeds quickly and reliably without opening the device's own web interface.
 
-## Creation
+**Solution**: Use the matrix in DataMiner to set crosspoints, with labels that make every input and output immediately recognizable.
 
-### Connections
+**Benefit**: Faster routing changes, managed from the same place as the rest of the signal chain.
 
-#### SNMP Main Connection
+### Protecting Critical Feeds
 
-This connector uses a Simple Network Management Protocol (SNMP) connection and requires the following input during element creation:
+**Challenge**: A critical output must not be rerouted by mistake, whether by an operator or by an automated workflow.
 
-SNMP CONNECTION:
+**Solution**: Lock the output. Every routing request that targets a locked output is rejected, and a request that includes a locked output is not partially applied.
 
-- **IP Address/host**: The polling IP of the device, e.g., *10.145.1.12*.
+**Benefit**: Fewer service interruptions caused by accidental routing changes.
 
-SNMP Settings:
+### Reliable Automated Switching
 
-- **Port number**: The port of the connected device, by default *161*.
-- **Get community string**: The community string required to read from the device. The default value is *public*.
-- **Set community string**: The community string required to set to the device. The default value is *public*.
+**Challenge**: An automated workflow must know for certain whether a route change has actually been applied before it continues.
 
-#### Serial Connection
+**Solution**: Send the route request through the connector's routing interface. The connector reads the route back from the device and only reports success when the device confirms the requested route.
 
-This connector uses a serial connection and requires the following input during element creation:
+**Benefit**: Dependent actions only start when the routing is confirmed, and uncertain outcomes are reported instead of silently ignored.
 
-SERIAL CONNECTION:
+### Proactive Hardware Monitoring
 
-- **Type of port:** TCP/IP.
-- **IP address/host**: The polling IP or URL of the destination, e.g., *10145.1.12*.
-- **IP port**: The port of the destination, e.g., *13000*.
-- **Timeout of a single command:** 2500 ms (minimum).
+**Challenge**: A failing power supply, fan, or card in the matrix can go unnoticed until it causes an outage.
 
-## Usage
+**Solution**: Monitor the chassis and card status in DataMiner and get an alarm as soon as a component reports a fault or loses communication.
 
-### Main View Page
+**Benefit**: Hardware problems are detected early, so you can plan maintenance before the service is affected.
 
-This page contains the device matrix.
+## Technical Reference
 
-### General Page
+### Prerequisites
 
-This page displays generic parameters, such as the version and IP address.
+- **DataMiner version 10.4.0 (build 14003) or higher** is required.
+- The device must be reachable via a serial connection. To use confirmed routing for automation, this must be a plain TCP/IP connection.
 
-### Alarm Page
-
-This page displays the device status, such as temperatures, fan speeds, and communication state.
-
-### Configuration Page
-
-On this page, you can configure the matrix size.
+> [!NOTE]
+> For detailed technical information, refer to our [technical documentation](xref:Connector_help_ETL_Systems_NGM-21_Technical).
