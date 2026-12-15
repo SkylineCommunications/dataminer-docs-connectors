@@ -1,6 +1,12 @@
-name: Connector docs manual publish
+name: Publish connector docs
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - connector/doc/**
+      - connector/images/**
   workflow_dispatch:
     inputs:
       target_environment:
@@ -21,12 +27,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: connector-docs-manual-${{ inputs.target_environment }}
+  group: ${{ github.event_name == 'push' && format('connector-docs-push-{0}', github.run_id) || format('connector-docs-manual-{0}', inputs.target_environment) }}
   cancel-in-progress: false
 
 jobs:
   nonprod:
-    if: github.ref == 'refs/heads/main' && (inputs.target_environment == 'dev' || inputs.target_environment == 'qa')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.target_environment == 'dev' || inputs.target_environment == 'qa')
     runs-on: ubuntu-latest
     environment: ${{ inputs.target_environment }}
     steps:
@@ -43,7 +49,7 @@ jobs:
           base_sha: ${{ inputs.base_sha }}
 
   prod:
-    if: github.ref == 'refs/heads/main' && inputs.target_environment == 'prod'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.target_environment == 'prod')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,4 +62,4 @@ jobs:
           tenant_id: ${{ vars.AZURE_TENANT_ID }}
           storage_account: ${{ vars.AZURE_STORAGE_ACCOUNT }}
           target_environment: prod
-          base_sha: ${{ inputs.base_sha }}
+          base_sha: ${{ github.event_name == 'push' && github.event.before || inputs.base_sha }}
