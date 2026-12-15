@@ -11610,6 +11610,8 @@
       topicUid: Connector_help_Vodafone_Kabel_Deutschland_GmbH_UDP-RTP_GW_Service_Technical
 - name: VodafoneZiggo
   items:
+  - name: VodafoneZiggo B2B CPE 
+    topicUid: Connector_help_VodafoneZiggo_B2B_CPE
   - name: VodafoneZiggo SAM Callback Receiver
     topicUid: Connector_help_VodafoneZiggo_SAM_Callback_Receiver
   - name: VodafoneZiggo Witbe Maestro
@@ -11976,7 +11978,7 @@
 - name: Ziggo
   items:
   - name: Ziggo Arris Alarm Central Simulator
-    topicUid: Connector_help_Ziggo_Arris_Alarm_Central_Simulator
+    topicUid: Connector_help_Ziggo_Arris_Alarm_Central_Simulator  
   - name: Ziggo CPE WiFi Collector
     topicUid: Connector_help_Ziggo_CPE_WiFi_Collector
   - name: Ziggo CPE WiFi Offload
