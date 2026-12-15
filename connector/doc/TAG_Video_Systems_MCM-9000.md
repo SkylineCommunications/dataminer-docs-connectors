@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_TAG_Video_Systems_MCM-9000
-description: Monitor and control TAG MCM-9000 video services, channels, events, layouts, and mosaic output from DataMiner.
+description: "Monitor and control TAG MCM-9000 video services, channels, events, layouts, and mosaic output from DataMiner."
 ---
 
 # TAG Video Systems MCM-9000
@@ -19,7 +19,7 @@ The TAG Video Systems MCM-9000 connector integrates TAG MCM-9000 systems with Da
 
 - **Mosaic output control**: Configure output streams, layouts, channel positions, and encoder states from DataMiner.
 
-- **Visualization options**: Display the device web interface and use an available Visio file to view the mosaic stream.
+- **Visualization options**: View the device web interface and use an available Visio file to view the mosaic stream.
 
 ## Use Cases
 

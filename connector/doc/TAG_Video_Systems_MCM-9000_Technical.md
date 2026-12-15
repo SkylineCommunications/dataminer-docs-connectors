@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_TAG_Video_Systems_MCM-9000_Technical
-description: Configure, operate, and troubleshoot the TAG Video Systems MCM-9000 connector, including supported features and DCF.
+description: "Configure, operate, and troubleshoot the TAG Video Systems MCM-9000 connector, including supported features and DCF."
 ---
 
 # TAG Video Systems MCM-9000
@@ -10,8 +10,6 @@ description: Configure, operate, and troubleshoot the TAG Video Systems MCM-9000
 The MCM-9000 family of products enables real-time live monitoring of MPEG-2 and H.264 video sources in SD and HD quality. The connector polls an MCM-9000 device over HTTP and can receive SNMP traps to update channel and system events in real time. In a stacked system, data is polled through the main MCM-9000 device.
 
 ## Compatibility
-
-### Product Info
 
 | Range                                                  | Supported Firmware                              |
 |--------------------------------------------------------|-------------------------------------------------|
@@ -25,19 +23,6 @@ The MCM-9000 family of products enables real-time live monitoring of MPEG-2 and 
 
 > [!NOTE]
 > Firmware versions 2.5.2 and higher support HTTP Live Streaming (HLS). A Visio file is available to display the mosaic stream in DataMiner. To display the HTTP Live Stream, VLC Media Player is required on the client computer.
-
-### System Info
-
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.0.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.1.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.2.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.3.x   | No                  | Yes                     | -                     | -                       |
-| 1.4.4.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.5.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.6.x   | No                  | Yes                     | -                     | -                       |
 
 ## Configuration
 
