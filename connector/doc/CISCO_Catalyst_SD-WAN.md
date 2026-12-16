@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_CISCO_Catalyst_SD-WAN
-description: Monitor CISCO Catalyst SD-WAN devices, sites, tunnels, alarms, and tenants with a DataMiner connector.
+description: "Monitor CISCO Catalyst SD-WAN devices, sites, tunnels, alarms, and tenants with a DataMiner connector."
 ---
 
 # CISCO Catalyst SD-WAN
@@ -35,7 +35,7 @@ This connector connects to the solution using an HTTP connection and displays va
 
 ### Prerequisites
 
-- **DataMiner version 10.3 or higher** is required.
+- **DataMiner version 10.3.0/10.3.1** or higher is required.
 
 - **SD-WAN API Release 20.15 or higher** is required.
 
@@ -43,4 +43,3 @@ This connector connects to the solution using an HTTP connection and displays va
 
 > [!NOTE]
 > For detailed technical information, refer to our [technical documentation](xref:Connector_help_CISCO_Catalyst_SD-WAN_Technical).
-

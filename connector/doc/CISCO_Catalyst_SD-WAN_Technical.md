@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_CISCO_Catalyst_SD-WAN_Technical
-description: Configure the CISCO Catalyst SD-WAN connector, including authentication, polling, and multi-tenant discovery.
+description: "Configure the CISCO Catalyst SD-WAN connector, including authentication, polling, and multi-tenant discovery."
 ---
 
 # CISCO Catalyst SD-WAN
@@ -15,11 +15,9 @@ This connector connects to the solution using an HTTP connection and displays va
 
 ### Connections
 
-#### HTTP Connection
+#### HTTP Connection - Main
 
 This connector uses an HTTP connection and requires the following input during element creation:
-
-HTTP CONNECTION:
 
 - **IP address/host**: The polling IP or URL of the destination.
 - **IP port**: The IP port of the destination.
@@ -40,7 +38,11 @@ The **Connection Status** parameter will then display whether the connection was
 Multi-tenant discovery is disabled by default and is only supported on provider elements. The connector's Production protocol version must support multi-tenancy, starting from version 1.0.0.9.
 
 1. Authenticate the provider element as described under [Authentication](#authentication).
-1. On the **Multi-Tenant** page, optionally select a **Default Alarm Template** and **Default Trend Template** for tenant elements created or repaired by discovery. Select *None* to leave a template unset. The available templates are taken from the connector's Production protocol.
+
+1. On the **Multi-Tenant** page, optionally select a **Default Alarm Template** and **Default Trend Template** for tenant elements created or repaired by discovery.
+
+   To leave a template unset, select *None*. The available templates are taken from the connector's Production protocol.
+
 1. Enable **Multi-Tenant Enabled**.
 
 The connector discovers tenants after authentication and refreshes the tenant list hourly. It creates separate tenant elements or reuses matching active elements, and it can repair interrupted or incomplete provisioning. The tenant table shows each tenant's details, element name, and provisioning status. Normal provider polling continues independently.
