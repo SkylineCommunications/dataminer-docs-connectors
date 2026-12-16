@@ -25,7 +25,8 @@ The Rohde Schwarz FSP30 connector lets you monitor signals from 9 kHz to 30 GHz 
 
 ### Prerequisites
 
-- DataMiner 10.4.0.0 - 14003 or higher.
+- DataMiner 10.4.0/10.4.1 or higher.
 - A GPIB connection for spectrum traces and settings, or an RS-232 connection for settings only.
 
-See the [technical documentation](xref:Connector_help_Rohde_Schwarz_FSP30_Technical) for connection settings and measurement controls.
+> [!NOTE]
+> For connection settings and measurement controls, refer to the [technical documentation](xref:Connector_help_Rohde_Schwarz_FSP30_Technical).
