@@ -4,64 +4,45 @@ uid: Connector_help_IBM_Aspera
 
 # IBM Aspera
 
-IBM Aspera provides a fast alternative to FTP server software for reliable and secure file transfer and delivery.
-
 ## About
 
-### Version Info
+The IBM Aspera connector brings Aspera transfer activity into DataMiner. It provides a shared view of node health and capacity, transfers and sessions, files, and related events, helping teams understand both the condition of the service and the progress of their data movement.
 
-| Range              | Key Features                                                         | Based on   | System Impact   |
-|----------------------|------------------------------------------------------------------------|--------------|-------------------|
-| 1.0.0.x              | Initial version.                                                       | -            | -                 |
-| 1.0.1.x              | File name column, file table display key changes, transfer loss table. | 1.0.0.3      | -                 |
-| 1.1.0.x [SLC Main]   | Added minimumversion requirement.                                      | 1.0.1.2      | -                 |
+## Key Features
 
+- **Node health and capacity**: Review disk usage and free space, license expiration and transfer-rate limit, and key service reporting settings.
 
-### Product Info
+- **Transfer and session visibility**: Follow transfer status, speed, volume moved, and related session information to understand how data movement is progressing.
 
-| Range     | Supported Firmware     |
-|-----------|------------------------|
-| 1.0.0.x   | 3.9.1.168954           |
-| 1.0.1.x   | 3.9.1.168954           |
-| 1.1.0.x   | 3.9.1.168954           |
+- **File and event context**: Review files associated with transfers and event activity, including file changes, to help investigate what happened and when.
 
-### System Info
+## Use Cases
 
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | Yes                     | -                     | -                       |
-| 1.0.1.x   | No                  | Yes                     | -                     | -                       |
-| 1.1.0.x   | No                  | Yes                     | -                     | -                       |
+### Keep data transfers on track
 
+**Challenge**: When many transfers are in progress, it can be difficult to spot failed, incomplete, or completed work and understand its impact.
 
-## Configuration
+**Solution**: Review transfer status and rate alongside related sessions and files in DataMiner.
 
-### Connections
+**Benefit**: Operations teams can quickly see which transfers need attention and assess their progress.
 
-#### HTTP Main Connection
+### Monitor node capacity and service limits
 
-This connector uses an HTTP connection and requires the following input during element creation:
+**Challenge**: Low available disk space or an approaching license limit can constrain transfer operations.
 
-HTTP CONNECTION:
+**Solution**: Use the node overview to review disk usage, free space, license expiration, and the maximum transfer rate allowed by the license.
 
-- **IP address/host**: The polling IP or URL of the destination.
-- **IP port**: The IP port of the destination (default: *9092*).
-- **Device address**: The bus address of the device. If the proxy server has to be bypassed, specify *BypassProxy*.
+**Benefit**: Teams can make informed capacity and operational decisions before these constraints disrupt planned work.
 
-### Initialization
+### Investigate file activity
 
-To connect to the API, on the **Security** page, you must specify a valid **Username** and **Password**.
+**Challenge**: Understanding a file-related issue often requires connecting event activity to the relevant transfer and file.
 
-### Web Interface
+**Solution**: Review the event history together with the connector's transfer and file information.
 
-The web interface is only accessible when the client machine has network access to the product.
+**Benefit**: Support teams get useful context for investigating file and transfer activity.
 
-## How to use
-
-After you have specified a valid username and password on the Security page, this connector will allow you to monitor the general and system information for your IBM Aspera, as well as the available capabilities.
-
-You will also be able to see the latest transfers and files you have downloaded or uploaded, the status, bitrate, and percentage completed, and much more.
-
-The element contains a tree control with the Path Parent Folders and also the file names for each folder. In there you can check how many transfers have started, how many have been completed successfully, and how many have failed. For each file name in the folder, you can see how many transfer attempts have been made and also how many have failed or have been completed successfully.
-
-There is also a list of events generated for each transfer.
+## Technical Reference
+ 
+> [!NOTE]
+> For detailed technical information, refer to our [technical documentation](xref:Connector_help_IBM_Aspera_Technical).

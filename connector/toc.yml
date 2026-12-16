@@ -5340,6 +5340,9 @@
   items:
   - name: IBM Aspera
     topicUid: Connector_help_IBM_Aspera
+    items:
+    - name: IBM Aspera Technical
+      topicUid: Connector_help_IBM_Aspera_Technical
   - name: IBM Storage
     topicUid: Connector_help_IBM_Storage
   - name: IBM System x
