@@ -2812,6 +2812,13 @@
     topicUid: Connector_help_CTE_FMTX1
   - name: CTE FMTX300
     topicUid: Connector_help_CTE_FMTX300
+- name: CTech
+  items:
+  - name: CTech SecureARX
+    topicUid: Connector_help_CTech_SecureARX
+    items:
+    - name: CTech SecureARX Technical
+      topicUid: Connector_help_CTech_SecureARX_Technical
 - name: CyberSense
   items:
   - name: Cybersense CYQ504
