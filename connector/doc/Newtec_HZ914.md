@@ -1,19 +1,19 @@
 ---
 uid: Connector_help_Newtec_HZ914
-description: Monitor and configure the Newtec HZ914 DVB-S2 satellite demodulator with DataMiner, including signal quality, CRC errors, and alarms.
+description: "Monitor and configure the Newtec HZ914 DVB-S2 satellite demodulator with DataMiner, including signal quality, CRC errors, and alarms."
 ---
 
 # Newtec HZ914
 
-The Newtec HZ914 is a DVB-S2 satellite demodulator with up to 4 ASI outputs, designed for the primary distribution of terrestrial television and mobile television over satellite. This connector uses a serial connection to communicate with the device. It makes use of the RMCP communication protocol.
-
 ## About
 
-### Compatibility
+The Newtec HZ914 is a DVB-S2 satellite demodulator with up to 4 ASI outputs, designed for the primary distribution of terrestrial television and mobile television over satellite. This connector uses a serial connection to communicate with the device. It makes use of the RMCP communication protocol.
 
-From connector version 1.1.0.6 onwards, DataMiner 10.4.0.0 (build 14003) or later is required. In this version, legacy JScript QActions were replaced with C# to prepare for DataMiner 10.7 and Windows Server 2025.
+## Prerequisites
 
-### Product Info
+Minimum DataMiner version: **10.4.0/10.4.1** (starting from connector version 1.1.0.6). This DataMiner version replaces legacy JScript QActions with C# to prepare for DataMiner 10.7 and Windows Server 2025.
+
+## Supported Firmware
 
 | Range     | Supported Firmware                      |
 |-----------|-----------------------------------------|
@@ -21,23 +21,13 @@ From connector version 1.1.0.6 onwards, DataMiner 10.4.0.0 (build 14003) or late
 | 1.6.63.x  | Software version 6.63, software ID 6279 |
 | 1.1.0.x   | Software version 6.63, software ID 6279 |
 
-### System Info
-
-| Range     | DCF Integration     | Cassandra Compliant     | Linked Components     | Exported Components     |
-|-----------|---------------------|-------------------------|-----------------------|-------------------------|
-| 1.0.0.x   | No                  | No                      | -                     | -                       |
-| 1.6.63.x  | No                  | No                      | -                     | -                       |
-| 1.1.0.x   | No                  | Yes                     | -                     | -                       |
-
 ## Configuration
 
 ### Connections
 
-#### Serial Main connection
+#### Serial Connection - Main
 
 This connector uses a serial connection and requires the following input during element creation:
-
-SERIAL CONNECTION:
 
 - Interface connection:
 
@@ -102,7 +92,7 @@ The following popup pages are available:
 
 ### Demodulator
 
-This page contains DVB-S2 demodulation settings such as Input Selection, Outdoor Power Control, Receive Frequency, Interface and Symbol Rate, RX Spectrum Inversion, Coding And Modulation, Pilot Detection, FEC Frame Type, ISI and PLS.
+This page contains DVB-S2 demodulation settings such as Input Selection, Outdoor Power Control, Receive Frequency, Interface and Symbol Rate, RX Spectrum Inversion, Coding and Modulation, Pilot Detection, FEC Frame Type, ISI and PLS.
 
 It also displays information and statistics related to Receive Level, Power Spectral Density, Es/No and Eb/No, CRC Errors, Carrier Frequency, Symbol Rate, FEC, Bandwidth and AGC.
 
