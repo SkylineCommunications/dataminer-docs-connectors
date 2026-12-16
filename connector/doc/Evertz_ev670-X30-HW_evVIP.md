@@ -1,6 +1,6 @@
 ---
 uid: Connector_help_Evertz_ev670-X30-HW_evVIP
-description: Monitor Evertz evVIP picture, audio, captions, and IP delivery, and manage multiviewer layouts to keep broadcast feeds ready for production.
+description: "Monitor Evertz evVIP picture, audio, captions, and IP delivery, and manage multiviewer layouts to keep broadcast feeds ready for production."
 ---
 
 # Evertz ev670-X30-HW evVIP
@@ -13,13 +13,13 @@ The **Evertz ev670-X30-HW evVIP** connector brings those checks and the platform
 
 ## Key Features
 
-- **Picture and Audio Quality Checks**: Review lost, frozen, or black video and missing, silent, or excessive audio. Adjust detection durations and loudness thresholds to reflect what is acceptable for each feed.
+- **Picture and audio quality checks**: Review lost, frozen, or black video and missing, silent, or excessive audio. Adjust detection durations and loudness thresholds to reflect what is acceptable for each feed.
 
-- **Visibility Beyond Picture and Sound**: Check for missing captions, text, and timecode, and review program and advertising cue events so that important accompanying information is not overlooked.
+- **Visibility beyond picture and sound**: Check for missing captions, text, and timecode, and review program and advertising cue events so that important accompanying information is not overlooked.
 
-- **Multiviewer Output Management**: Select from the device's existing layouts and adjust output resolution, rotation, and video and audio destinations to match the viewing setup.
+- **Multiviewer output management**: Select from the device's existing layouts and adjust output resolution, rotation, and video and audio destinations to match the viewing setup.
 
-- **IP Feed Delivery Diagnostics**: Inspect stream bandwidth, packet sequence errors, arrival timing, delay, and changes between receiving ports to help distinguish a content problem from a delivery problem.
+- **IP feed delivery diagnostics**: Inspect stream bandwidth, packet sequence errors, arrival timing, delay, and changes between receiving ports to help distinguish a content problem from a delivery problem.
 
 ## Use Cases
 
@@ -43,7 +43,7 @@ The **Evertz ev670-X30-HW evVIP** connector brings those checks and the platform
 
 ### Prerequisites
 
-- **DataMiner 10.3.3.0 (build 12753) or later** is required for connector version 1.2.0.2.
+- DataMiner **10.3.3/10.4.0** or higher (from version 1.2.0.2 of the connector onward).
 
 > [!NOTE]
 > For connection settings, monitoring setup, and guidance on the available pages, refer to the [technical documentation](xref:Connector_help_Evertz_ev670-X30-HW_evVIP_Technical).
