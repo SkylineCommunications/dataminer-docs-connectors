@@ -4665,6 +4665,8 @@
     topicUid: Connector_help_Generic_Prometheus_HAProxy
   - name: Generic Prometheus MySQL
     topicUid: Connector_help_Generic_Prometheus_MySQL
+  - name: Generic Prometheus Nagra OpenTV
+    topicUid: Connector_help_Generic_Prometheus_Nagra_OpenTV
   - name: Generic Prometheus Redis
     topicUid: Connector_help_Generic_Prometheus_Redis
   - name: Generic Rack Layout Manager
