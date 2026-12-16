@@ -35,7 +35,7 @@ Use the **Start**, **Stop**, and **Restart** buttons to send control commands to
 
 ### Time Page
 
-This page displays and configures time synchronization settings: **Time Reference**, **System Time**, **RTC**, **IRIG-B002 Year**, **IRIG State**, and **Local Time Bus Role**.
+This page displays and configures time synchronization settings: **Time Reference**, **System Time**, **Real-Time Clock**, **IRIG-B002 Year**, **IRIG State**, and **Local Time Bus Role**.
 
 ### Plan Page
 
@@ -46,17 +46,17 @@ This page displays read-only parameters of the active plan, including **Plan Lab
 - The **QoS** page displays the **QoS Status** and **QoS Scheduler** mode.
 - The **QoS Queue** page contains the **QoS Queue** table with per-queue transmit and drop packet, octet, and rate metrics.
 
-### Statistics, Statistics Demod, and Statistics Imdm Pages
+### Statistics, Statistics Demodulator, and Statistics Intermodem Pages
 
 - The **Statistics** page shows aggregate RX/TX throughput, **Modulator Activity**, **Timestamp**, **Elapsed Time**, and overall RX packet, octet, rate, and drop metrics.
-- The **Statistics Demod** page displays per-demodulator receive statistics, including **Activity**, **Packet Error Rate**, **Bit Error Rate**, **Symbol Error Rate**, **CRC Errors**, and RX/drop counts and rates.
-- The **Statistics Imdm** page displays per-direction intermodem link packet, octet, rate, and drop statistics.
+- The **Statistics Demodulator** page displays per-demodulator receive statistics, including **Activity**, **Packet Error Rate**, **Bit Error Rate**, **Symbol Error Rate**, **CRC Errors**, and RX/drop counts and rates.
+- The **Statistics Intermodem** page displays per-direction intermodem link packet, octet, rate, and drop statistics.
 
 ### Modem Temperature Page
 
 This page displays the **Modem Temperature** table with one row per temperature sensor source on the modem.
 
-### Config Slot File Page
+### Configuration Slot File Page
 
 This page displays the **Configuration Slot File** table (one row per configuration slot) with each slot's file **Name**, parsed **Start Date** and **End Date**, and **State** (*Active*, *Inactive*, or *N/A* for empty slots).
 
@@ -66,10 +66,10 @@ You can activate a stored configuration directly from the **State** toggle butto
 
 This page displays the **Ethernet Interface** table with each interface's **MAC Address**, **IP Address**, **Subnet**, and **DHCP** state. IP settings can be configured directly in the table for the management interface.
 
-### Rf Sap Monitor and Sap Monitor Pages
+### RF SAP Monitor and SAP Monitor Pages
 
-- The **Rf Sap Monitor** page shows the full **RF SAP Monitor** table across all SAP and modem pairs reported by the device.
-- The **Sap Monitor** page extracts the row matching the local modem's `{SAPI}.{Index}` key from the **RF SAP Monitor** table and presents key general and transmit parameters as standalone parameters, together with calculated **TX Disadvantaged Data Rate**, **Symbol Rate**, **Efficiency**, **MODCOD**, and **EIRP Headroom** (`Max EIRP - TX EIRP`). If no matching row exists, standalone parameters display *N/A*.
+- The **RF SAP Monitor** page shows the full **RF SAP Monitor** table across all SAP and modem pairs reported by the device.
+- The **SAP Monitor** page extracts the row matching the local modem's `{SAPI}.{Index}` key from the **RF SAP Monitor** table and presents key general and transmit parameters as standalone parameters, together with calculated **TX Disadvantaged Data Rate**, **Symbol Rate**, **Efficiency**, **MODCOD**, and **EIRP Headroom** (`Max EIRP - TX EIRP`). If no matching row exists, standalone parameters display *N/A*.
 
 ### Demodulator 0, Demodulator 1, Demodulator 2, and Demodulator 3 Pages
 
