@@ -1,5 +1,6 @@
 ---
 uid: Connector_help_Norsat_LNB_Redundant_Controller
+description: "Learn how to monitor Norsat LNB redundancy systems and control switch paths and operating modes through a DataMiner serial connection."
 ---
 
 # Norsat LNB Redundant Controller
