@@ -7620,6 +7620,8 @@
     items:
     - name: Norsat 1:1 LNB Redundant Controller Technical
       topicUid: Connector_help_Norsat_1_1_LNB_Redundant_Controller_Technical
+  - name: Norsat LNB Redundant Controller
+    topicUid: Connector_help_Norsat_LNB_Redundant_Controller
 - name: Nortel
   items:
   - name: Nortel iEMS Log
