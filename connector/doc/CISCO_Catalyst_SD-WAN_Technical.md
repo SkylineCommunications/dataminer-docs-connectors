@@ -1,5 +1,6 @@
 ---
 uid: Connector_help_CISCO_Catalyst_SD-WAN_Technical
+description: "Configure the CISCO Catalyst SD-WAN connector, including authentication, polling, and multi-tenant discovery."
 ---
 
 # CISCO Catalyst SD-WAN
@@ -14,11 +15,9 @@ This connector connects to the solution using an HTTP connection and displays va
 
 ### Connections
 
-#### HTTP Connection
+#### HTTP Connection - Main
 
 This connector uses an HTTP connection and requires the following input during element creation:
-
-HTTP CONNECTION:
 
 - **IP address/host**: The polling IP or URL of the destination.
 - **IP port**: The IP port of the destination.
@@ -33,6 +32,22 @@ The **Connection Status** parameter will then display whether the connection was
 - **Authentication Failed**: The connector had an issue while authenticating. It may be that the credentials used were incorrect. The connector will not be authenticated in this way, and manual reauthentication is necessary in order to retrieve information.
 
 - **Connected**: The connector's authentication process was successful. The connector will continue to have this status until either a manual or automatic disconnection ensues.
+
+### Multi-Tenant Discovery
+
+Multi-tenant discovery is disabled by default and is only supported on provider elements. The connector's Production protocol version must support multi-tenancy, starting from version 1.0.0.9.
+
+1. Authenticate the provider element as described under [Authentication](#authentication).
+
+1. On the **Multi-Tenant** page, optionally select a **Default Alarm Template** and **Default Trend Template** for tenant elements created or repaired by discovery.
+
+   To leave a template unset, select *None*. The available templates are taken from the connector's Production protocol.
+
+1. Enable **Multi-Tenant Enabled**.
+
+The connector discovers tenants after authentication and refreshes the tenant list hourly. It creates separate tenant elements or reuses matching active elements, and it can repair interrupted or incomplete provisioning. The tenant table shows each tenant's details, element name, and provisioning status. Normal provider polling continues independently.
+
+Disabling multi-tenancy or losing the provider connection cancels the current discovery or provisioning run but does not delete existing tenant elements. Failed tenants can be retried during the next hourly discovery or by disabling and re-enabling multi-tenancy.
 
 ### Polling Manager
 
