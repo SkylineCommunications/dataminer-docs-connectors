@@ -1,23 +1,22 @@
 ---
 uid: Connector_help_VodafoneZiggo_B2B_CPE
-description: Learn how to configure and use the VodafoneZiggo B2B CPE connector.
+description: "Learn how to configure the VodafoneZiggo B2B CPE connector to receive, monitor, and display incoming messages from the Ziggo external tool."
 ---
 
 # Vodafone Ziggo B2B CPE
 
 ## About
 
-The VodafoneZiggo B2B CPE connector enables monitoring of incomming messages of Ziggo external tool. It provides users with access to real-time data directly within DataMiner.
+The VodafoneZiggo B2B CPE connector enables monitoring of incoming messages from the Ziggo external tool. It provides users with access to real-time data directly within DataMiner.
 
 ## Key Features
 
-- **Server behavior**: By configuring the IP address, port and security password the connector creates a listening port on the configured IP and port. This enables the external tool to send messages to the connector via HTTP requests.
-- **Real-time data**: Data retrieved is shown into a table and has an expiration period/max count. This will prevent stale entries.
-- **Debug retrieved messages**: Retrieve data from the external tool is monitored to track down missed or incorrect messages. This pervents losing data and making sure the external tool can be verified.
+- **Connect with ease**: Bring messages from the Ziggo external tool into DataMiner, so you can monitor them alongside your other operational data.
+- **Stay up to date**: View incoming messages in a table, with an expiration period and maximum entry count to keep the information current.
+- **Troubleshoot with confidence**: Monitor received messages to help spot missing or incorrect data and verify what the external tool is sending.
 
 ## Technical Information
 
-When you configure a DataMiner element using this connector, the main configuration needs to be performed add **General** page.
+When you configure a DataMiner element using this connector, configure the IP address, port, and security password on the **General** page. The connector will create a listening port on the configured IP and port, enabling the external tool to send messages to the connector via HTTP requests.
 
-When everything on the **General** page is correctly configured the status **Connection Status** will indicate that the connector is listening to external requests. From that point onwards the connector will retrieve all messages send to the IP and port combination.
-
+When everything on the **General** page is correctly configured, the **Connection Status** will indicate that the connector is listening to external requests. From that point onward, the connector will retrieve all messages sent to the IP and port combination.

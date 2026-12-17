@@ -11978,7 +11978,7 @@
 - name: Ziggo
   items:
   - name: Ziggo Arris Alarm Central Simulator
-    topicUid: Connector_help_Ziggo_Arris_Alarm_Central_Simulator  
+    topicUid: Connector_help_Ziggo_Arris_Alarm_Central_Simulator
   - name: Ziggo CPE WiFi Collector
     topicUid: Connector_help_Ziggo_CPE_WiFi_Collector
   - name: Ziggo CPE WiFi Offload
