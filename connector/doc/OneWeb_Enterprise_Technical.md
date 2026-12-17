@@ -93,8 +93,7 @@ This configuration ensures flexible and controlled data retrieval from the exter
 
 ### API pacing
 
-Each element sends one request at a time per API family: Party Management, Site Management, Resource Inventory, and Product Inventory. Scheduled polls, manual polls, and pagination requests share the same limit, with roughly one second between the end of one request and the start of the next. If OneWeb returns HTTP 429 (Too Many Requests), the poll fails without an automatic retry and previously published data is retained.
+Each element sends one request at a time per API family: Party Management, Site Management, Resource Inventory, and Product Inventory. Scheduled polling, manual polling, and pagination requests share the same limit, with roughly one second between the end of one request and the start of the next. If OneWeb returns HTTP 429 (Too Many Requests), polling fails without an automatic retry and previously published data is retained.
 
 > [!IMPORTANT]
-> When adding new requests which target Party Management, Site Management, Resource Inventory, or Product Inventory, use the `ApiPollPacing` class so they share the existing rate limit for their API family.
-> Even if the new request is not paged, it will affect the rate limiter of the API family it belongs to.
+> When adding new requests that target Party Management, Site Management, Resource Inventory, or Product Inventory, use the `ApiPollPacing` class so they share the existing rate limit for their API family. Even if the new request is not paged, it will affect the rate limiter of the API family it belongs to.
