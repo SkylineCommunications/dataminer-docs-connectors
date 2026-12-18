@@ -12,6 +12,7 @@ The **TestTree StreamProbe** connector brings broadcast and streaming probe data
 ## Key Features
 
 - **Probe and content monitoring**: Monitor availability, CPU and memory usage, bitrate, and declared versus active content to identify probe health and content availability issues.
+- **Probe-aware alarm keys**: Display alarm context with channel before stream for ST 2110 probes and stream before channel for other probe types.
 - **Transport stream analysis**: Use program and PID status, ETR measurements, and audio and video quality indicators to locate errors within MPEG transport streams.
 - **RF and OTT diagnostics**: Compare RF receiver status with tuning configuration and inspect OTT service diagnostics to investigate reception and streaming issues.
 - **Provisioning visibility**: Inspect ABR provisioning and configured SMPTE ST 2110 services and their streams on blue and red networks to verify the monitored configuration.
