@@ -5,6 +5,11 @@ description: "Monitor and control the GatesAir MSCx 1P1 Main Alt Controller in D
 
 # GatesAir MSCx 1P1 Main Alt Controller
 
+> [!WARNING]
+> Before deploying this connector, check the [GatesAir connector selection guide](xref:GatesAir_connector_selection) to select the best fit for your device and maximize compatibility.
+
+The GatesAir MSCx 1P1 Main Alt Controller is designed for seamless broadcast transmission control, with redundancy to ensure uninterrupted operation.
+
 ## About
 
 The **GatesAir MSCx 1P1 Main Alt Controller** (displayed as **Maxiva MSCx Main Alt** in the upper-right corner of the device web interface) manages 1+1 main and alternate broadcast transmitter redundancy to ensure uninterrupted on-air operation. It supports 1+1 transmitter configurations for verified models such as **UAXTE-2** and **VAXTE-6 M-A**.

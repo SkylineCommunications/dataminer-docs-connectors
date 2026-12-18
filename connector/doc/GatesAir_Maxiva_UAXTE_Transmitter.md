@@ -5,6 +5,11 @@ description: "Monitor GatesAir Maxiva UAXTE transmitters in DataMiner over SNMP,
 
 # GatesAir Maxiva UAXTE Transmitter
 
+> [!WARNING]
+> Before deploying this connector, check the [GatesAir connector selection guide](xref:GatesAir_connector_selection) to select the best fit for your device and maximize compatibility.
+
+This connector monitors information from the GatesAir Maxiva UAXTE Transmitter. This is a compact, air-cooled **TV transmitter** that provides over-the-air delivery in the UHF spectrum and retrieves information regarding different aspects of the system.
+
 ## About
 
 This connector monitors information from the GatesAir Maxiva UAXTE Transmitter. This is a compact, air-cooled **TV transmitter** that provides over-the-air delivery in the UHF spectrum and retrieves information regarding different aspects of the system.

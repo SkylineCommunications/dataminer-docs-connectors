@@ -3,7 +3,12 @@ uid: Connector_help_GatesAir_MSCx_DD_Dual_Drive_Controller
 description: "Monitor and control the GatesAir MSCx DD Dual Drive Controller in DataMiner, including dual-drive switching, RF telemetry, ATSC modulation, and SNMP traps."
 ---
 
-# GatesAir MSCx DD Dual Drive Controller
+# GatesAir MSCx DD Dual Driver Controller
+
+> [!WARNING]
+> Before deploying this connector, check the [GatesAir connector selection guide](xref:GatesAir_connector_selection) to select the best fit for your device and maximize compatibility.
+
+This connector monitors information from the GatesAir MSCx Dual Drive Controller. This controller is a multisystem control platform that extends the redundancy capabilities of GatesAir transmitters.
 
 ## About
 

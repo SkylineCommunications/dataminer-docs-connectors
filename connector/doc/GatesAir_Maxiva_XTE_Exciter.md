@@ -4,6 +4,9 @@ uid: Connector_help_GatesAir_Maxiva_XTE_Exciter
 
 # GatesAir Maxiva XTE Exciter
 
+> [!WARNING]
+> Before deploying this connector, check the [GatesAir connector selection guide](xref:GatesAir_connector_selection) to select the best fit for your device and maximize compatibility.
+
 The **GatesAir Maxiva XTE Exciter** is an exciter that powers over-the-air delivery across the UHF television spectrum.
 
 ## About
