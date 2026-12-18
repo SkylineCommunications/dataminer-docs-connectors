@@ -77,7 +77,7 @@ No additional configuration is required after element creation. After startup, t
 
 ### How to Use
 
-The connector reads the state of all inputs and relay outputs with a single Modbus/TCP request every 500 ms. Channels are numbered V0 to V5. The **Main View** page and the **General** page both show all channel parameters.
+The connector reads the state of all inputs and relay outputs with a single Modbus/TCP request every second. Channels are numbered V0 to V5. The **Main View** page and the **General** page both show all channel parameters.
 
 #### Digital Inputs
 
