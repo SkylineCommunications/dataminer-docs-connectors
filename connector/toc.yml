@@ -5701,6 +5701,11 @@
   items:
   - name: Intellian ACU SNMP
     topicUid: Connector_help_Intellian_ACU_SNMP
+  - name: Intellian Intelligent Mediator IM3
+    topicUid: Connector_help_Intellian_Intelligent_Mediator_IM3
+    items:
+    - name: Intellian Intelligent Mediator IM3 Technical
+      topicUid: Connector_help_Intellian_Intelligent_Mediator_IM3_Technical
 - name: Intelsat
   items:
   - name: Intelsat Flex Platform VSAT
