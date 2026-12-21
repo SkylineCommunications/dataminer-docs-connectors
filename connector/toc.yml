@@ -3331,6 +3331,13 @@
     items:
     - name: ELTI TERX Series Technical
       topicUid: Connector_help_ELTI_TERX_Series_Technical
+- name: Elzet
+  items:
+  - name: Elzet 80 Ethernet Bitbus Gateway
+    topicUid: Connector_help_Elzet_80_Ethernet_Bitbus_Gateway
+    items:
+    - name: Elzet 80 Ethernet Bitbus Gateway Technical
+      topicUid: Connector_help_Elzet_80_Ethernet_Bitbus_Gateway_Technical
 - name: EM Solutions
   items:
   - name: EM Solutions Cobra Maritime Terminal 368B
