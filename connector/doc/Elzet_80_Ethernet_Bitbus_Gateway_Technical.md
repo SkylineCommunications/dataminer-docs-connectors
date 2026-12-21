@@ -21,14 +21,14 @@ On the **General** page, configure:
 
 - **Node ID**: The BitBus station address of the CCU converter, from 1 to 240.
 - **Redundancy Mode**: The installed configuration, from 1+1 through 6+1.
-- **Down Mem 1**, **Down Mem 2**, **Up Mem 1**, and **Up Mem 2**: The two decimal bytes of each download and upload memory address. All four bytes must be configured, using values from 0 to 255.
-- **Status Addressing**: In 2+1 through 6+1 modes, the connector detects logical or physical status addressing when no choice is saved. You can also select an addressing mode manually. A manual selection is retained even if the device rejects a request. In 1+1 mode, this parameter displays N/A.
+- **Download Memory 1**, **Download Memory 2**, **Upload Memory 1**, and **Upload Memory 2**: The two decimal bytes of each download and upload memory address. All four bytes must be configured, using values from 0 to 255.
+- **Addressing Mode**: In 2+1 through 6+1 modes, the connector detects logical or physical status addressing when no choice is saved. You can also select an addressing mode manually. A manual selection is retained even if the device rejects a request. In 1+1 mode, this parameter displays N/A.
 
 ## How to Use
 
 ### General Page
 
-**Polling Notice** indicates whether polling or a device command encountered a problem. Consult the element log for details.
+**Polling Status** indicates whether polling or a device command encountered a problem. Consult the element log for details.
 
 The connector polls on a 10-second timer. If a command or handle closure is still active, the timer tick is skipped.
 
