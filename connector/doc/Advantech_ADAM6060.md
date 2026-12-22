@@ -82,14 +82,14 @@ The connector reads the state of all inputs and relay outputs with a single Modb
 #### Digital Inputs
 
 - **Real State IL V0** to **Real State IL V5**: The state reported by the module, either *Active* or *Not Active*.
-- **User Value IL V0** to **User Value IL V5**: The real state after the inversion mode is applied.
-- **Inversion Mode IL V0** to **Inversion Mode IL V5**: Set to *Normal* to show the real state unchanged, or to *Invert* to show the opposite state. The user value is recalculated immediately when the mode changes.
+- **User Value IL V0** to **User Value IL V5**: The channel value presented by the connector after its inversion mode is applied.
+- **Inversion Mode IL V0** to **Inversion Mode IL V5**: Set to *Normal* or *Invert* to select how the connector interprets the channel state.
 
 #### Relay Outputs
 
 - **Real State OL V0** to **Real State OL V5**: The relay state reported by the module, either *Active* or *Not Active*.
-- **User Value OL V0** to **User Value OL V5**: The logical output value. Set this value to switch the relay. In *Invert* mode, setting the user value to *Active* switches the relay off, and setting it to *Not Active* switches the relay on.
-- **Inversion Mode OL V0** to **Inversion Mode OL V5**: Set to *Normal* or *Invert*. The connector keeps the current user value and switches the relay to match the new mode.
+- **User Value OL V0** to **User Value OL V5**: The logical output value sent to the relay. In *Invert* mode, the connector reverses the mapping between the user value and the relay state.
+- **Inversion Mode OL V0** to **Inversion Mode OL V5**: Set to *Normal* or *Invert* to select how the connector represents the output state.
 
-> [!WARNING]
-> Changing the inversion mode of an output immediately switches the physical relay on the module. Check that the connected equipment can safely change state before you change an output inversion mode.
+> [!CAUTION]
+> Changing an output inversion mode can change how the connector represents or controls the output state. Before changing an inversion mode on a live system, verify that the connected equipment can safely change state.
