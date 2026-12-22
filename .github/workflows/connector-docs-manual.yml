@@ -1,0 +1,59 @@
+name: Connector docs manual publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_environment:
+        description: Environment to publish to
+        required: true
+        type: choice
+        options:
+          - dev
+          - qa
+          - prod
+      base_sha:
+        description: Full SHA of the main commit before the changes to publish
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: connector-docs-manual-${{ inputs.target_environment }}
+  cancel-in-progress: false
+
+jobs:
+  nonprod:
+    if: github.ref == 'refs/heads/main' && (inputs.target_environment == 'dev' || inputs.target_environment == 'qa')
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target_environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/publish-connector-docs
+        with:
+          client_id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant_id: ${{ vars.AZURE_TENANT_ID }}
+          storage_account: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          target_environment: ${{ inputs.target_environment }}
+          base_sha: ${{ inputs.base_sha }}
+
+  prod:
+    if: github.ref == 'refs/heads/main' && inputs.target_environment == 'prod'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/publish-connector-docs
+        with:
+          client_id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant_id: ${{ vars.AZURE_TENANT_ID }}
+          storage_account: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          target_environment: prod
+          base_sha: ${{ inputs.base_sha }}

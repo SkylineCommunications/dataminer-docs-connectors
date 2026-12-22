@@ -9,7 +9,7 @@ description: "Learn how to configure the TestTree StreamProbe connector to monit
 
 The **TestTree StreamProbe** connector monitors transport streams, programs, PIDs, RF reception, and OTT services using HTTP data and SNMP traps. It also exposes provisioning information and stream provisioning controls.
 
-See the [connector overview](xref:Connector_help_TestTree_StreamProbe) for key capabilities and supported firmware. This page describes connector version **1.0.1.20**, which requires DataMiner **10.3.0.0 - 12752** or higher.
+See the [connector overview](xref:Connector_help_TestTree_StreamProbe) for key capabilities and supported firmware. This page describes connector version **1.0.1.22**, which requires DataMiner **10.3.0.0 - 12752** or higher.
 
 ## Configuration
 
@@ -49,6 +49,15 @@ The **Web Interface** page opens the product interface at the HTTP polling IP ad
 
 Use **Probe Status**, CPU and memory usage, and **Total Bitrate** to distinguish probe availability or resource issues from a problem affecting individual content. Compare declared and active stream and program counts to identify missing monitored content.
 
+**Manager Database Status** shows whether the database of the StreamProbe Manager is *Online* or *Offline*:
+
+- It shows *Offline* when the **Alarm List** response reports a database error
+- It shows *Online* only after a successful HTTP response contains an alarm list.
+- It shows *N/A* when alarm list polling is disabled, **Alarms Retrieve Method** is set to *SNMP Traps*, or the latest response fails, is malformed, or does not contain an alarm list.
+
+  > [!NOTE]
+  > When an alarm response fails, is malformed or incomplete, or reports a database error, the connector retains the last successfully retrieved alarm tables and flags instead of clearing them. These values may be stale when the status is *N/A* or *Offline*, so check the status before treating them as current. This includes the **No Video** and **No Audio** flags of the program tables: the other polling does not clear them; a successful *Online* response is the only thing that clears them. Alarms that remain active across the outage are therefore not recreated when the manager becomes active again.
+
 **Automatic Removal Delay** exposes a retention setting with a default of *5 days*; *0* is displayed as **N/A**. The current source does not register the legacy delayed-cleanup actions, so do not rely on this setting alone to remove unavailable entries. See [Notes](#notes).
 
 ### Streams
@@ -84,6 +93,8 @@ Compare RF configuration with receiver status when investigating reception probl
 ### Alarms
 
 Use the **Alarms Table** to correlate active probe alarms with their stream, program, or PID. **Alarms Retrieve Method** selects **HTTP Request** (the default) or **SNMP Traps**. HTTP alarm requests run only when **HTTP Request** is selected, so enabling **Alarm List** alone does not ensure HTTP alarm retrieval.
+
+Use the **Alarms Table Display Key** parameter to choose a display key format. Select *Alarm per Probe Type* to show Probe Name - Channel Name - Stream Name - Alarm Description for probe type 6 (SMPTE ST 2110), or Probe Name - Stream Name - Channel Name - Alarm Description for all other probe types. The order is determined by the probe associated with each alarm. If an alarm has no stream name, the connector looks for one in the Stream Provisioning Table; the segment is blank if no name is available.
 
 **Last Trap Received** indicates when a trap was last received; it does not confirm that all HTTP datasets are current. Check the selected retrieval method, **Alarm List** polling, and trap reception when investigating missing alarm information.
 

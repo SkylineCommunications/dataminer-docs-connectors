@@ -609,6 +609,9 @@
   items:
   - name: Apache Cassandra Cluster Monitor
     topicUid: Connector_help_Apache_Cassandra_Cluster_Monitor
+    items:
+    - name: Apache Cassandra Cluster Monitor Technical
+      topicUid: Connector_help_Apache_Cassandra_Cluster_Monitor_Technical
 - name: Apantac
   items:
   - name: Apantac LE-20HD
@@ -973,6 +976,9 @@
     topicUid: Connector_help_Ateme_Titan_File
   - name: Ateme Titan Live
     topicUid: Connector_help_Ateme_Titan_Live
+    items:
+    - name: Ateme Titan Live - Technical Documentation
+      topicUid: Connector_help_Ateme_Titan_Live_Technical
   - name: Ateme Titan Live - Service
     topicUid: Connector_help_Ateme_Titan_Live_-_Service
   - name: Ateme Titan Mux
@@ -2010,6 +2016,13 @@
     topicUid: Connector_help_CA_Spectrum
   - name: CA Spectrum Device
     topicUid: Connector_help_CA_Spectrum_Device
+- name: Calian
+  items:
+  - name: Calian Decimator
+    topicUid: Connector_help_Calian_Decimator
+    items:
+      - name: Calian Decimator Technical
+        topicUid: Connector_help_Calian_Decimator_Technical
 - name: Calix
   items:
   - name: Calix AXOS
@@ -3043,6 +3056,13 @@
   items:
   - name: D-Link DGS-3630 Series
     topicUid: Connector_help_D-Link_DGS-3630_Series
+- name: DMED
+  items:
+  - name: DMED Feeds API
+    topicUid: Connector_help_DMED_Feeds_API
+    items:
+      - name: DMED Feeds API Technical
+        topicUid: Connector_help_DMED_Feeds_API_Technical
 - name: DNF Controls
   items:
   - name: DNF Controls USP-8D
@@ -3308,6 +3328,9 @@
   items:
   - name: ELTI TERX Series
     topicUid: Connector_help_ELTI_TERX_Series
+    items:
+    - name: ELTI TERX Series Technical
+      topicUid: Connector_help_ELTI_TERX_Series_Technical
 - name: EM Solutions
   items:
   - name: EM Solutions Cobra Maritime Terminal 368B
@@ -3390,6 +3413,8 @@
     items:
     - name: Enensys SmartGate S2/S2X Technical
       topicUid: Connector_help_Enensys_SmartGate_S2_S2X_Technical
+  - name: ENENSYS SmartGate T
+    topicUid: Connector_help_ENENSYS_SmartGate_T
   - name: Enensys Smartgate vT2
     topicUid: Connector_help_Enensys_Smartgate_vT2
   - name: Enensys T2-Mi Gen
@@ -3491,6 +3516,13 @@
     topicUid: Connector_help_Ericsson_VPC
   - name: Ericsson VSPP
     topicUid: Connector_help_Ericsson_VSPP
+- name: EsHailSat
+  items:
+  - name: EsHailSat RabbitMQ Bandplan
+    topicUid: Connector_help_EsHailSat_RabbitMQ_Bandplan
+    items:
+    - name: EsHailSat RabbitMQ Bandplan Technical
+      topicUid: Connector_help_EsHailSat_RabbitMQ_Bandplan_Technical
 - name: ETC Connect
   items:
   - name: ETC Connect Conductor
@@ -3653,6 +3685,13 @@
   items:
   - name: EventIS TraxIS
     topicUid: Connector_help_EventIS_TraxIS
+- name: EverExceed
+  items:
+  - name: EverExceed Inverter UPS
+    topicUid: Connector_help_EverExceed_Inverter_UPS
+    items:
+    - name: EverExceed Inverter UPS Technical
+      topicUid: Connector_help_EverExceed_Inverter_UPS_Technical
 - name: Evertz
   items:
   - name: Evertz 160RM
@@ -3663,6 +3702,9 @@
     topicUid: Connector_help_Evertz_3067VIP-10G-HW
   - name: Evertz 3080IPX-128-25G
     topicUid: Connector_help_Evertz_3080IPX-128-25G
+    items:
+      - name: Evertz 3080IPX-128-25G Technical
+        topicUid: Connector_help_Evertz_3080IPX-128-25G_Technical
   - name: Evertz 3080IPX
     topicUid: Connector_help_Evertz_3080IPX
   - name: Evertz 3080ITXE-HW-P60-UDC
@@ -3689,6 +3731,9 @@
     topicUid: Connector_help_Evertz_5700ACO
   - name: Evertz 5700MSC
     topicUid: Connector_help_Evertz_5700MSC
+    items:
+      - name: Evertz 5700MSC Technical
+        topicUid: Connector_help_Evertz_5700MSC_Technical
   - name: Evertz 5700MSC - PTP Interface
     topicUid: Connector_help_Evertz_5700MSC_-_PTP_Interface
   - name: Evertz 570ACO-X19-10G
@@ -3847,7 +3892,9 @@
     topicUid: Connector_help_Evertz_7891MG_-_Card
   - name: Evertz 7x00 General Platform
     topicUid: Connector_help_Evertz_7x00_General_Platform
-    items: 
+    items:
+      - name: Evertz 7x00 General Platform Technical
+        topicUid: Connector_help_Evertz_7x00_General_Platform_Technical
       - name: Evertz 7x00 General Platform - 7700ACO2HD
         topicUid: Connector_help_Evertz_7x00_General_Platform_-_7700ACO2HD
       - name: Evertz 7x00 General Platform - 7700ACOHD
@@ -4013,6 +4060,9 @@
     topicUid: Connector_help_Evertz_ev670-X30-HW_evIPG
   - name: Evertz ev670-X30-HW evVIP
     topicUid: Connector_help_Evertz_ev670-X30-HW_evVIP
+    items:
+    - name: Evertz ev670-X30-HW evVIP Technical
+      topicUid: Connector_help_Evertz_ev670-X30-HW_evVIP_Technical
   - name: Evertz ev670-X45-HW
     topicUid: Connector_help_Evertz_ev670-X45-HW
   - name: Evertz FC3000
@@ -4067,6 +4117,9 @@
     topicUid: Connector_help_Evertz_SC-1000 
   - name: Evertz Scorpion 18
     topicUid: Connector_help_Evertz_Scorpion_18
+    items:
+    - name: Evertz Scorpion 18 Technical
+      topicUid: Connector_help_Evertz_Scorpion_18_Technical
   - name: Evertz Scorpion 18 APP-IPG
     topicUid: Connector_help_Evertz_Scorpion_18_APP-IPG
     items:
@@ -5618,6 +5671,13 @@
   items:
   - name: Innotech IG04
     topicUid: Connector_help_Innotech_IG04
+- name: Inrow
+  items:
+  - name: Inrow Fiberhome
+    topicUid: Connector_help_Inrow_Fiberhome
+    items:
+    - name: Inrow Fiberhome Technical
+      topicUid: Connector_help_Inrow_Fiberhome_Technical
 - name: Integral Systems
   items:
   - name: Integral Systems Monics
@@ -7560,6 +7620,8 @@
     items:
     - name: Norsat 1:1 LNB Redundant Controller Technical
       topicUid: Connector_help_Norsat_1_1_LNB_Redundant_Controller_Technical
+  - name: Norsat LNB Redundant Controller
+    topicUid: Connector_help_Norsat_LNB_Redundant_Controller
 - name: Nortel
   items:
   - name: Nortel iEMS Log
@@ -7794,6 +7856,11 @@
     topicUid: Connector_help_OpenTelemetry_Collector
   - name: OpenTelemetry Generic Log Receiver
     topicUid: Connector_help_OpenTelemetry_Generic_Log_Receiver
+  - name: OpenTelemetry Generic Metric Receiver
+    topicUid: Connector_help_OpenTelemetry_Generic_Metric_Receiver
+    items:
+    - name: OpenTelemetry Generic Metric Receiver Technical
+      topicUid: Connector_help_OpenTelemetry_Generic_Metric_Receiver_Technical
 - name: Opsview
   items:
   - name: Opsview Opsview
@@ -8212,6 +8279,9 @@
       topicUid: Connector_help_Radeus_Labs_3500_BTR_Technical
   - name: Radeus Labs ACU 8200
     topicUid: Connector_help_Radeus_Labs_ACU_8200
+    items:
+    - name: Radeus Labs ACU 8200 Technical
+      topicUid: Connector_help_Radeus_Labs_ACU_8200_Technical
   - name: Radeus Labs ACU DL9000
     topicUid: Connector_help_Radeus_Labs_ACU_DL9000
 - name: Raisecom
@@ -8474,6 +8544,11 @@
         topicUid: Connector_help_Rohde_Schwarz_FSC3_Technical
   - name: Rohde Schwarz FSH3
     topicUid: Connector_help_Rohde_Schwarz_FSH3
+  - name: Rohde Schwarz FSL18
+    topicUid: Connector_help_Rohde_Schwarz_FSL18
+    items:
+      - name: Rohde Schwarz FSL18 Technical
+        topicUid: Connector_help_Rohde_Schwarz_FSL18_Technical
   - name: Rohde Schwarz FSL3
     topicUid: Connector_help_Rohde_Schwarz_FSL3
     items:
@@ -8549,6 +8624,9 @@
     topicUid: Connector_help_Rohde_Schwarz_SX8000_DTT
   - name: Rohde Schwarz TCE900 (System 9000)
     topicUid: Connector_help_Rohde_Schwarz_TCE900_(System_9000)
+    items:
+    - name: Rohde Schwarz TCE900 (System 9000) Technical
+      topicUid: Connector_help_Rohde_Schwarz_TCE900_(System_9000)_Technical
   - name: Rohde Schwarz THR9 FM Dual Drive
     topicUid: Connector_help_Rohde_Schwarz_THR9_FM_Dual_Drive
   - name: Rohde Schwarz THR9 FM N+1
@@ -9137,6 +9215,8 @@
   items:
   - name: Signiant Manager
     topicUid: Connector_help_Signiant_Manager
+  - name: Signiant Media Shuttle
+    topicUid: Connector_help_Signiant_Media_Shuttle
 - name: SingTel
   items:
   - name: Singtel ANTlabs Tru Auth Radius
@@ -9498,6 +9578,11 @@
     topicUid: Connector_help_Skyline_Service_Assurance
   - name: Skyline Service Definition Basic
     topicUid: Connector_help_Skyline_Service_Definition_Basic
+  - name: Skyline Service Management Mediation
+    topicUid: Connector_help_Skyline_Service_Management_Mediation
+    items:
+    - name: Skyline Service Management Mediation Technical
+      topicUid: Connector_help_Skyline_Service_Management_Mediation_Technical
   - name: Skyline SLA Definition Basic
     topicUid: Connector_help_Skyline_SLA_Definition_Basic
   - name: Skyline SmartRec Application
@@ -9706,12 +9791,19 @@
     topicUid: Connector_help_Socomec_Diris_A40-A41
   - name: Socomec Diris D-50
     topicUid: Connector_help_Socomec_Diris_D-50
-  - name: Socomec Diris D-50 - B30
-    topicUid: Connector_help_Socomec_Diris_D-50_-_B30
-  - name: Socomec Diris D-50 - I-60
-    topicUid: Connector_help_Socomec_Diris_D-50_-_I-60
-  - name: Socomec Diris D-50 - U-30
-    topicUid: Connector_help_Socomec_Diris_D-50_-_U-30
+    items:
+    - name: Socomec Diris D-50 - B-30
+      topicUid: Connector_help_Socomec_Diris_D-50_-_B-30
+    - name: Socomec Diris D-50 - I-35
+      topicUid: Connector_help_Socomec_Diris_D-50_-_I-35
+    - name: Socomec Diris D-50 - I-60
+      topicUid: Connector_help_Socomec_Diris_D-50_-_I-60
+    - name: Socomec Diris D-50 - S-130
+      topicUid: Connector_help_Socomec_Diris_D-50_-_S-130
+    - name: Socomec Diris D-50 - U-10
+      topicUid: Connector_help_Socomec_Diris_D-50_-_U-10
+    - name: Socomec Diris D-50 - U-30
+      topicUid: Connector_help_Socomec_Diris_D-50_-_U-30
   - name: Socomec Diris Digiware DC
     topicUid: Connector_help_Socomec_Diris_Digiware_DC
   - name: Socomec Diris Digiware DC - I30 DC
@@ -10091,6 +10183,9 @@
     topicUid: Connector_help_SYes_PCM_Television
   - name: SYes SILM5-03 DAB TX-PCM VHF Transmitter
     topicUid: Connector_help_SYes_SILM5-03_DAB_TX-PCM_VHF_Transmitter
+    items:
+    - name: SYes SILM5-03 DAB TX-PCM VHF Transmitter Technical
+      topicUid: Connector_help_SYes_SILM5-03_DAB_TX-PCM_VHF_Transmitter_Technical
   - name: SYes SYSTEM LOGIC N+1
     topicUid: Connector_help_SYes_SYSTEM_LOGIC_N+1
 - name: Symetrix
@@ -10202,6 +10297,11 @@
     topicUid: Connector_help_Tandberg_RX_6way
   - name: Tandberg SM6620
     topicUid: Connector_help_Tandberg_SM6620
+  - name: Tandberg TT1222 SNMP
+    topicUid: Connector_help_Tandberg_TT1222_SNMP
+    items:
+    - name: Tandberg TT1222 SNMP Technical
+      topicUid: Connector_help_Tandberg_TT1222_SNMP_Technical
   - name: Tandberg TT1260 SNMP
     topicUid: Connector_help_Tandberg_TT1260_SNMP
   - name: Tandberg TT4030 HTTP
@@ -10239,6 +10339,9 @@
     topicUid: Connector_help_TDC_KPI_and_KQI_Editor
   - name: TDC OLT CM Collector
     topicUid: Connector_help_TDC_OLT_CM_Collector
+    items:
+    - name: TDC OLT CM Collector Technical
+      topicUid: Connector_help_TDC_OLT_CM_Collector_Technical
   - name: TDC Topology DB
     topicUid: Connector_help_TDC_Topology_DB
 - name: TDF
@@ -10326,6 +10429,9 @@
     topicUid: Connector_help_Techex_MW4_Server_-_Generic_Device
   - name: Techex MWCore
     topicUid: Connector_help_Techex_MWCore
+    items:
+    - name: Techex MWCore Technical
+      topicUid: Connector_help_Techex_MWCore_Technical
   - name: Techex MWCore - Generic Device
     topicUid: Connector_help_Techex_MWCore_-_Generic_Device
 - name: Technetix
@@ -10442,6 +10548,9 @@
     topicUid: Connector_help_Telenet_eMTA_Collector
   - name: Telenet Eos XAP
     topicUid: Connector_help_Telenet_Eos_XAP
+    items:
+    - name: Telenet Eos XAP Technical
+      topicUid: Connector_help_Telenet_Eos_XAP_Technical
   - name: Telenet EPM Platform FTTH WM
     topicUid: Connector_help_Telenet_EPM_Platform_FTTH_WM
   - name: Telenet Frontend Inform Sender
@@ -10828,6 +10937,11 @@
     topicUid: Connector_help_Tetronik_DAKS_-_Department
 - name: Thales
   items:
+  - name: Thales Amber
+    topicUid: Connector_help_Thales_Amber
+    items:
+    - name: Thales Amber Technical
+      topicUid: Connector_help_Thales_Amber_Technical
   - name: Thales S7HP
     topicUid: Connector_help_Thales_S7HP
     items:
@@ -10839,6 +10953,11 @@
     topicUid: Connector_help_Thales_TDU21K50_Exciter_A
   - name: Thales TDU21K50 Exciter B
     topicUid: Connector_help_Thales_TDU21K50_Exciter_B
+  - name: Thales TDU2K5DD UHF DVB-T
+    topicUid: Connector_help_Thales_TDU2K5DD_UHF_DVB-T
+    items:
+    - name: Thales TDU2K5DD UHF DVB-T Technical
+      topicUid: Connector_help_Thales_TDU2K5DD_UHF_DVB-T_Technical
   - name: Thales TNM-7122-D
     topicUid: Connector_help_Thales_TNM-7122-D
   - name: Thales TNM-7222-D Amethyst III
@@ -11327,6 +11446,13 @@
     topicUid: Connector_help_Vizrt_Viz_Engine
   - name: Vizrt Viz Graphic Hub
     topicUid: Connector_help_Vizrt_Viz_Graphic_Hub
+- name: VIVO Telefonica Brazil
+  items:
+  - name: VIVO Telefonica Brazil OpenSearch Calicux Aggregator
+    topicUid: Connector_help_VIVO_Telefonica_Brazil_OpenSearch_Calicux_Aggregator
+    items:
+    - name: VIVO Telefonica Brazil OpenSearch Calicux Aggregator Technical
+      topicUid: Connector_help_VIVO_Telefonica_Brazil_OpenSearch_Calicux_Aggregator_Technical
 - name: VMWare
   items:
   - name: VMWare AVI Vantage Controller
@@ -11492,6 +11618,8 @@
       topicUid: Connector_help_Vodafone_Kabel_Deutschland_GmbH_UDP-RTP_GW_Service_Technical
 - name: VodafoneZiggo
   items:
+  - name: VodafoneZiggo B2B CPE 
+    topicUid: Connector_help_VodafoneZiggo_B2B_CPE
   - name: VodafoneZiggo SAM Callback Receiver
     topicUid: Connector_help_VodafoneZiggo_SAM_Callback_Receiver
   - name: VodafoneZiggo Witbe Maestro
