@@ -7597,6 +7597,11 @@
     topicUid: Connector_help_Nokia_TMS4
   - name: Nokia WaveLite
     topicUid: Connector_help_Nokia_WaveLite
+  - name: Nokia WS-NOC
+    topicUid: Connector_help_Nokia_WS-NOC
+    items:
+    - name: Nokia WS-NOC Technical
+      topicUid: Connector_help_Nokia_WS-NOC_Technical
 - name: Norkring
   items:
   - name: Norkring AS Bricknet
