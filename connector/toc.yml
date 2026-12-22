@@ -8074,6 +8074,11 @@
     items:
     - name: Peplink Balance 2500 EC Technical
       topicUid: Connector_help_Peplink_Balance_2500_EC_Technical
+  - name: Peplink InControl
+    topicUid: Connector_help_Peplink_InControl
+    items:
+    - name: Peplink InControl Technical
+      topicUid: Connector_help_Peplink_InControl_Technical
 - name: PHABRIX
   items:
   - name: PHABRIX Sx TAG
