@@ -1,12 +1,12 @@
 ---
-uid: Connector_help_Media_Links_MPU_HDBNC_Technical
+uid: Connector_help_Media_Links_Xscend_MPU_HDBNC_Technical
 ---
 
-# Media Links MPU HDBNC
+# Media Links Xscend MPU HDBNC
 
 ## About
 
-The Media Links MPU (Media Processing Unit) with HD-BNC interfaces is a hot-swappable modular card designed for the Xscend IP Media Platform. It is used to process, transport, and convert high-density video signals between traditional baseband SDI formats and IP networks (SMPTE ST 2110/2022).
+The Media Links Xscend MPU (Media Processing Unit) with HD-BNC interfaces is a hot-swappable modular card designed for the Xscend IP Media Platform. It is used to process, transport, and convert high-density video signals between traditional baseband SDI formats and IP networks (SMPTE ST 2110/2022).
 
 This connector is used to monitor MPU modules installed in the Xscend chassis.
 
