@@ -5018,6 +5018,11 @@
     topicUid: Connector_help_Guntermann_and_Drunck_ControlCenter-Compact
 - name: Haivision
   items:
+  - name: Haivision Hub 360
+    topicUid: Connector_help_Haivision_Hub_360
+    items:
+    - name: Haivision Hub 360 Technical
+      topicUid: Connector_help_Haivision_Hub_360_Technical
   - name: Haivision Kulabyte
     topicUid: Connector_help_Haivision_Kulabyte
   - name: Haivision Makito X Decoder
