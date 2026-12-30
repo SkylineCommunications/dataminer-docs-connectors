@@ -765,6 +765,9 @@
     topicUid: Connector_help_Arista_Fox_Truck_DMZ
   - name: Arista Manager
     topicUid: Connector_help_Arista_Manager
+    items:
+    - name: Arista Manager Technical
+      topicUid: Connector_help_Arista_Manager_Technical
   - name: Arista MCS
     topicUid: Connector_help_Arista_MCS
   - name: Arista Routing Manager
